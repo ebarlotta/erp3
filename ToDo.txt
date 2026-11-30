@@ -70,7 +70,7 @@ Revisar que las tablas migradas tengan agregada la empresa a la que prertenecen
     - composer clearcache
     - rm -rf vendor/*
     - composer install
-    - Se sube todo al directorio erp2, se actualiza el pull y luego se copia a cp -R erp2/ barber1/ porque parece que hay un problema con la redirección. 
+    - Se sube todo al directorio erp2, se actualiza el pull y luego se copia a cp -R erp2/ w3ecosystems1/ porque parece que hay un problema con la redirección. 
     el archivo .htaccess se copia por separado ya que no lo copia el cp. Hay que registrar en url register y luego relacionar el usuario en empresausuarios
 
 

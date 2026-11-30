@@ -39,7 +39,6 @@ class EmpresaUsuariosComponent extends Component
 
     public function render()
     {
-                // DB::table('empresas')->insert(['name' => 'Empresa de Pruebas','direccion' => 'Dirección','cuit' => '20123456789','ib' => '012345678','imagen' => 'BarBer.png','establecimiento' => '0','telefono' => '12345678','actividad' => 'Desarrollo','actividad1' => 'Software','email' => '','habilitada' => true,'nombretitular' => 'Juan de los Palotes','dnititular' => '1234',]);
         $guardName = 'web' . session('empresa_id'); $permisoExiste = Permission::where('name', 'empresausuarios.Ver')->where('guard_name', $guardName)->exists();
         // dd($guardName);
         if (auth()->check() && $permisoExiste && EmpresaUsuario::PermisoHabilitado('empresausuarios.Ver', $guardName)) {

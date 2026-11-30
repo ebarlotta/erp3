@@ -2231,7 +2231,7 @@
 
 
 
-    {{-- <div id="v-barber"></div>
+    {{-- <div id="v-w3ecosystems"></div>
     <script>
         (function(v, d, o, ai) {
             ai = d.createElement('script');
@@ -2239,7 +2239,7 @@
             ai.async = true;
             ai.src = v.location.protocol + o;
             d.head.appendChild(ai);
-        })(window, document, 'http://a.vdo.ai/core/v-barber/vdo.ai.js');
+        })(window, document, 'http://a.vdo.ai/core/v-w3ecosystems/vdo.ai.js');
     </script>
     </div> --}}
 @endsection

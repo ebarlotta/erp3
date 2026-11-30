@@ -14,7 +14,7 @@
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 
 
-    <title>Grocery Shoppy an Ecommerce Category Bootstrap Responsive Web Template | Home :: w3barber</title>
+    <title>Grocery Shoppy an Ecommerce Category Bootstrap Responsive Web Template | Home :: w3ecosystems</title>
     <!--/tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -41,7 +41,7 @@
     <script src="cart/css/easyResponsiveTabs.js"></script>
 
     {{-- <title>{{ config('app.name', 'Laravel') }}</title> --}}
-    <title>{{ config('app.name', session('nombre_empresa') ? session('nombre_empresa') : "BarBer") }}</title>
+    <title>{{ config('app.name', session('nombre_empresa') ? session('nombre_empresa') : "Eco") }}</title>
 
     <!-- Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">

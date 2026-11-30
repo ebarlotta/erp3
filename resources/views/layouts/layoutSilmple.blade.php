@@ -54,9 +54,9 @@
 
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <a href="http://localhost:8000/empresas" class="brand-link ">
-        <img src="http://localhost:8000/images/BarBer.png" alt="AdminLTE" class="brand-image img-circle elevation-3" style="opacity:.8">
+        <img src="http://localhost:8000/images/EcoSystems.jpg" alt="AdminLTE" class="brand-image img-circle elevation-3" style="opacity:.8">
         <span class="brand-text font-weight-light ">
-            <div style="display:inline-block"><b>BarBer</b><br>
+            <div style="display:inline-block"><b>EcoSystems.ar</b><br>
                 <p style="font-size: 8px;">DESARROLLOS</p>
             </div>
         </span>

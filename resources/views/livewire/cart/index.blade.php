@@ -1107,7 +1107,7 @@
         <div class="copy-right">
             <div class="container">
                 <p>© 2018 Grocery Shoppy. All rights reserved | Design by
-                    <a href="http://barber.com/"> Barber.com.</a>
+                    <a href="http://EcoSystems.ar/"> EcoSystems.ar.</a>
                 </p>
             </div>
         </div>
@@ -1283,7 +1283,7 @@
 
 
 
-        {{-- <div id="v-barber"></div> --}}
+        {{-- <div id="v-w3ecosystems"></div> --}}
         {{-- <script>
             (function(v, d, o, ai) {
                 ai = d.createElement('script');
@@ -1291,6 +1291,6 @@
                 ai.async = true;
                 ai.src = v.location.protocol + o;
                 d.head.appendChild(ai);
-            })(window, document, 'http://a.vdo.ai/core/v-barber/vdo.ai.js');
+            })(window, document, 'http://a.vdo.ai/core/v-w3ecosystems/vdo.ai.js');
         </script> --}}
 </div>

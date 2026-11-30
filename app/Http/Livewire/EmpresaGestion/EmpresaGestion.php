@@ -172,7 +172,7 @@ class EmpresaGestion extends Component {
                 DB::table('permissions')->insertOrIgnore(['name'=>strtolower($modulo) . '.Ver','guard_name' => 'web']);
             }
 
-            DB::table('clientes')->insert(['name' => "CONSUMIDOR_FINAL",'cuil'=>"20-000000".$this->empresa_id->id."-0",'direccion'=>'-','email'=>'empresa'.$this->empresa_id->id.'@barber.com','telefono'=>'0','empresa_id' => $this->empresa_id->id,]);  // Inserta al CONSUMIDOR FINAL como cliente
+            DB::table('clientes')->insert(['name' => "CONSUMIDOR_FINAL",'cuil'=>"20-000000".$this->empresa_id->id."-0",'direccion'=>'-','email'=>'empresa'.$this->empresa_id->id.'@EcoSystems.ar','telefono'=>'0','empresa_id' => $this->empresa_id->id,]);  // Inserta al CONSUMIDOR FINAL como cliente
 
             $cuenta = new CuentaSeeder();  // Crea una instancia del seeder
             $cuenta->empresa_id = $this->empresa_id->id;  // Asigna el ID de la empresa al seeder

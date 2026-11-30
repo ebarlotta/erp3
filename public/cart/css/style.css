@@ -1,6 +1,6 @@
 /*--
-Author: Barber.com
-Author URL: http://barber.com
+Author: EcoSystems.ar
+Author URL: http://EcoSystems.ar
 License: Creative Commons Attribution 3.0 Unported
 License URL: http://creativecommons.org/licenses/by/3.0/
 --*/
@@ -2497,7 +2497,7 @@ h2.typoh2 {
     .pagination {
         margin: 20px 0 0px;
     }
-    .grid_3.grid_4.w3barber {
+    .grid_3.grid_4.w3ecosystems {
         margin-top: 25px;
     }
 }
@@ -3172,8 +3172,8 @@ button.submit.check_out:hover {
 
 /*-- Payment page --*/
 
-.agileits_w3barber_tab2 input[type="email"],
-.agileits_w3barber_tab2 input[type="password"],
+.agileits_w3ecosystems_tab2 input[type="email"],
+.agileits_w3ecosystems_tab2 input[type="password"],
 .creditly-wrapper .form-control {
     display: block;
     width: 100%;
@@ -3186,14 +3186,14 @@ button.submit.check_out:hover {
     outline: none;
 }
 
-.agileits_w3barber_tab2 input[type="email"]:focus,
-.agileits_w3barber_tab2 input[type="password"]:focus,
+.agileits_w3ecosystems_tab2 input[type="email"]:focus,
+.agileits_w3ecosystems_tab2 input[type="password"]:focus,
 .creditly-wrapper .form-control:focus {
     border-color: #66afe9;
     outline: 0;
 }
 
-.agileits_w3barber_tab2 input[type="submit"] {
+.agileits_w3ecosystems_tab2 input[type="submit"] {
     display: block;
     position: relative;
     padding: 6px 50px 11px;
@@ -3212,7 +3212,7 @@ button.submit.check_out:hover {
     -ms-transition: 0.5s all;
 }
 
-.agileits_w3barber_tab2 input[type="submit"]:hover {
+.agileits_w3ecosystems_tab2 input[type="submit"]:hover {
     background: #fff;
     color: #212121;
     border: 1px solid #e7e7e7;
@@ -3631,7 +3631,7 @@ select.form-control.option-w3ls {
     .agileits_app-devices img {
         width: 100%;
     }
-    .about-agileits-w3barber-right p {
+    .about-agileits-w3ecosystems-right p {
         font-size: 15px;
     }
     .about h4 {
@@ -4670,7 +4670,7 @@ select.form-control.option-w3ls {
     .page-head_agile_info_w3l {
         min-height: 150px;
     }
-    .about-agileits-w3barber-right p {
+    .about-agileits-w3ecosystems-right p {
         font-size: 14px;
     }
     #agileinfo-nav_search {
@@ -5590,7 +5590,7 @@ select.form-control.option-w3ls {
     .img-video-about img {
         width: 100%;
     }
-    .about-agileits-w3barber-right p {
+    .about-agileits-w3ecosystems-right p {
         font-size: 12px;
     }
     .about h4 {

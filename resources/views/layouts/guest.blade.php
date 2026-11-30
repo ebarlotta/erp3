@@ -17,9 +17,9 @@
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 
-        {{-- <link rel="stylesheet" href="https://barber.gentepiola.net/css/tooltips.css">
+        {{-- <link rel="stylesheet" href="https://w3ecosystems.gentepiola.net/css/tooltips.css">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;display=swap">
-        <link rel="stylesheet" href="https://barber.gentepiola.net/css/app.css"> --}}
+        <link rel="stylesheet" href="https://w3ecosystems.gentepiola.net/css/app.css"> --}}
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />

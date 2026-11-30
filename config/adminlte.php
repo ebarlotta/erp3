@@ -48,7 +48,7 @@ return [
     */
 
     'logo' => '<div style="display:inline-block"><b>EcoSystems.ar</b><br></div>',
-    // 'logo' => '<div style="display:inline-block"><b>BarBer</b><br><p style="font-size: 8px;">DESARROLLOS</p></div>',
+    // 'logo' => '<div style="display:inline-block"><b>EcoSystems.ar</b><br><p style="font-size: 8px;">DESARROLLOS</p></div>',
     // 'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     'logo_img' => 'images/EcoSystems.jpg',
     // session('empresa_id');

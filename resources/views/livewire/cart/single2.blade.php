@@ -1016,7 +1016,7 @@ RIGHT SIDEBAR TOGGLE SECTION
 <div class="copy-right">
     <div class="container">
         <p>© 2018 Grocery Shoppy. All rights reserved | Design by
-            <a href="http://barber.com/"> Barber.com.</a>
+            <a href="http://EcoSystems.ar/"> EcoSystems.ar.</a>
         </p>
     </div>
 </div>
@@ -1188,7 +1188,7 @@ RIGHT SIDEBAR TOGGLE SECTION
 
 
 
-<div id="v-barber"></div>
+<div id="v-w3ecosystems"></div>
 <script>
     (function(v, d, o, ai) {
         ai = d.createElement('script');
@@ -1196,11 +1196,11 @@ RIGHT SIDEBAR TOGGLE SECTION
         ai.async = true;
         ai.src = v.location.protocol + o;
         d.head.appendChild(ai);
-    })(window, document, 'http://a.vdo.ai/core/v-barber/vdo.ai.js');
+    })(window, document, 'http://a.vdo.ai/core/v-w3ecosystems/vdo.ai.js');
 </script>
 </body>
 
 
-<!-- Mirrored from p.barber.com/demos_new/template_demo/04-01-2018/grocery_shoppy-demo_Free/709526329/web/single.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 02 Jan 2022 12:28:44 GMT -->
+<!-- Mirrored from p.EcoSystems.ar/demos_new/template_demo/04-01-2018/grocery_shoppy-demo_Free/709526329/web/single.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 02 Jan 2022 12:28:44 GMT -->
 
 </html>

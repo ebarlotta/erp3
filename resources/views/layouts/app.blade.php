@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', session('nombre_empresa') ? session('nombre_empresa') : "BarBer Desarrollos") }}</title>
+        <title>{{ config('app.name', session('nombre_empresa') ? session('nombre_empresa') : "EcoSystems.ar Desarrollos") }}</title>
 
         <!-- Etiqueta para la PWA -->
         <link rel="manifest" href="{{ asset('manifest.json') }}">

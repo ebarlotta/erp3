@@ -4,6 +4,8 @@ namespace App\Models\Reparaya;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Reparaya\Reparador;
+use App\Models\Geri\Actores\ActorCliente;
 
 class Resena extends Model
 {
@@ -32,7 +34,8 @@ class Resena extends Model
 
     public function cliente()
     {
-        return $this->belongsTo(User::class, 'cliente_id');
+        //return $this->belongsTo(User::class, 'cliente_id');
+        return $this->belongsTo(ActorCliente::class, 'cliente_id');
     }
 
     public function reparador()
@@ -45,7 +48,7 @@ class Resena extends Model
      */
     public function getEstrellasAttribute(): string
     {
-        return str_repeat('★', $this->puntaje) . str_repeat('☆', 5 - $this->puntaje);
+        return str_repeat('★', $this->puntuacion) . str_repeat('☆', 5 - $this->puntuacion);
     }
 
     /**

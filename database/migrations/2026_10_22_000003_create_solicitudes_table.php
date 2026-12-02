@@ -18,14 +18,14 @@ return new class extends Migration
             $table->string('localidad', 100);
             $table->decimal('latitud', 10, 7)->nullable();
             $table->decimal('longitud', 10, 7)->nullable();
-            $table->enum('urgencia', ['normal', 'urgente', 'muy_urgente'])->default('normal');
+            $table->enum('urgencia', ['normal', 'urgente', 'muy urgente'])->default('normal');
             $table->decimal('presupuesto_estimado', 12, 2)->nullable();
             $table->unsignedInteger('radio_metros')->default(500);
             $table->enum('estado', [
                 'abierta',
-                'con_presupuestos',
+                'con presupuestos',
                 'adjudicada',
-                'en_curso',
+                'en curso',
                 'finalizada',
                 'cancelada',
             ])->default('abierta');

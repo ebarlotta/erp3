@@ -14,4 +14,10 @@ class ActorCliente extends Model
         'condicioniva_id',
         'actor_id',
     ];
+
+    public function datos_cliente()
+    {
+        //return $this->belongsTo(User::class, 'cliente_id');
+        return $this->belongsTo(Actor::class, 'actor_id');
+    }
 }

@@ -57,16 +57,11 @@ class Reparadores extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function especialidades()
-    {
-        $a = $this->hasMany(ReparadorEspecialidad::class, 'id');
-        // $a->pluck('nombre')->toArray();
-        //dd($a);
-        return $a;
+    public function especialidades() {
+        return $this->hasMany(ReparadorEspecialidad::class, 'reparador_id');
     }
 
-    public function resenas()
-    {
+    public function resenas() {
         return $this->hasMany(Resena::class, 'reparador_id');
     }
 

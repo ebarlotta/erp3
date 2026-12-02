@@ -26,7 +26,7 @@ class Solicitud extends Model
         'longitud',
         'urgencia', 
         'presupuesto_estimado', 
-        'estado',
+        'estado',       // 'abierta', 'con presupuestos', 'adjudicada', 'en curso', 'finalizada', 'cancelada',
     ];
 
     protected $casts = [
@@ -56,6 +56,10 @@ class Solicitud extends Model
 
     public function presupuestos() {
         return $this->hasMany(Presupuesto::class, 'solicitud_id');
+    }
+
+    public function estado_del_presupuesto() {
+        return $this->hasOne(Presupuesto::class, 'solicitud_id');
     }
 
     public function cita() {

@@ -37,9 +37,11 @@
                     </span>
                 </div>
                 <p class="text-sm text-gray-600 mt-2 line-clamp-2">{{ $solicitud->descripcion }}</p>
-                <a href="{{ route('reparaya.reparaya.cliente.solicitud', $solicitud) }}" class="mt-3 inline-block text-md text-client font-medium text-blue-600 bg-gray-200 p-1 rounded-md">
-                    Ver presupuestos →
-                </a>
+                @if($solicitud->presupuestos()->count()>0) 
+                    <a href="{{ route('reparaya.reparaya.cliente.solicitud', $solicitud) }}" class="mt-3 inline-block text-md text-client font-medium text-blue-600 bg-gray-200 p-1 rounded-md">
+                        Ver presupuestos →
+                    </a>
+                @endif
             </div>
         @empty
             <p class="text-center text-gray-500 py-6">Todavía no tenés solicitudes.</p>

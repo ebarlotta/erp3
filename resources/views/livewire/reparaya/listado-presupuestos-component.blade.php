@@ -32,8 +32,8 @@
 
         @foreach($presupuestos as $presupuesto)
             <div class="bg-white rounded-xl shadow-sm p-4 {{ $loop->first ? 'border-2 border-green-500 relative' : '' }}">
-            <span class="absolute -top-2 left-4 bg-green-500 text-white text-xs px-2 py-0.5 rounded-full font-medium">Mejor precio</span>
-            <div class="flex items-start gap-3 mt-2">
+                <span class="absolute -top-2 left-4 bg-green-500 text-white text-xs px-2 py-0.5 rounded-full font-medium">Mejor precio</span>
+                <div class="flex items-start gap-3 mt-2">
                 <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-bold text-lg shrink-0">{{ $presupuesto->reparador->iniciales }}</div>
                 <div class="flex-1">
                     <div class="flex justify-between items-start">
@@ -58,20 +58,17 @@
                     </div>
                     <div class="flex flex-col sm:flex-row gap-2 mt-3">
                         <button onclick="abrirModal('{{ $presupuesto->reparador->apellido . ', ' . $presupuesto->reparador->nombre }}', '{{ $presupuesto->monto }}')" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700">Aceptar presupuesto</button>
+                        <button wire:click="Mostrar_modal_ver_detalle({{ $presupuesto->id }})" class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver Detalle</button>
                         <a href="{{ route('cliente-detalle-presupuesto') }}" class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver detalle</a>
-                        <button wire:click="Mostrar_modal_ver_perfil()" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700">Ver Perfil Reparador</button>
-                        
-
+                        <button wire:click="Mostrar_modal_ver_perfil()" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  bg-yellow-100 flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver Perfil Reparador</button>
                     </div>
                 </div>
-            </div>
+                </div>
             </div>
         @endforeach
 
         <div id="modal-ver-perfil" class="{{ $modal_ver_perfil ? 'fixed inset-0 bg-black/50 flex items-center justify-center z-50' : 'hidden' }}">
-            <!-- <div id="modal-ver-perfil" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"> -->
-                <div class="bg-white w-4/5 max-h-[90vh] overflow-y-auto mx-auto rounded-2xl p-5 space-y-4">
-                
+            <div class="bg-white max-h-[80vh] overflow-y-auto mx-auto rounded-2xl p-5 space-y-4">
                     
                 <div class="flex justify-between items-center">
                     <h3 class="font-bold text-lg">Ver Perfil del Reparador</h3>
@@ -80,7 +77,6 @@
                 <div class="bg-white rounded-xl shadow-sm p-5 text-center">
                     <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-bold text-2xl mx-auto">{{ $presupuesto->reparador->iniciales}}</div>
                     <h2 class="font-bold text-lg mt-3 text-gray-800">{{ $presupuesto->reparador->apellido . ', ' . $presupuesto->reparador->nombre }}</h2>
-                    
 
                     <p class="text-sm text-gray-500">
                         @foreach($presupuesto->reparador->especialidades as $especialidad)
@@ -112,7 +108,6 @@
                         @php
                             if($totales <= 0) { echo '<span class="bg-emerald-100 text-blue-400 px-2 py-1 rounded-full font-medium"> Sin Datos aún</span>'; } else { echo '<span class="bg-emerald-100 text-green-300 px-2 py-1 rounded-full font-medium">'.$totales.' </span>'; }
                         @endphp    
-                        {{-- <p class="text-2xl font-bold text-emerald-600">{! $totales !}</p> --}}
                         <p class="text-xs text-gray-500">Trabajos</p>
                     </div>
                     <div class="bg-white rounded-xl p-3 text-center shadow-sm">
@@ -139,8 +134,8 @@
                     <div class="flex flex-wrap gap-2">
                         
                         @foreach($presupuesto->reparador->especialidades as $especialidad)
-                            <span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">{{ $especialidad->nombre}}</span>
-                            <label for="">{{ $especialidad->nombre}}</label>
+                            <span class="bg-gray-100 text-gray-700 text-md px-2 py-1 rounded-full">{{ $especialidad->nombre}}</span>
+                            {{-- <label for="">{{ $especialidad->nombre}}</label> --}}
                         @endforeach
                         
                     </div>
@@ -149,36 +144,16 @@
                 <!-- Reseñas -->
                 <div class="bg-white rounded-xl shadow-sm p-4 space-y-3">
                     <h3 class="font-semibold text-gray-700">Últimas reseñas</h3>
-    
                     @foreach ($presupuesto->reparador->resenas as $resena)
-                        Una
+                        <div class="border-b border-gray-100 pb-3">
+                            <div class="flex justify-between items-start">
+                                <p class="text-sm font-medium text-gray-800">{{ $resena->cliente->datos_cliente->nombre }}</p>
+                                <span class="text-yellow-500 text-2xl">{{ $resena->getEstrellasAttribute() }}</span>
+                            </div>
+                            <p class="text-xs text-gray-500">{{ ucfirst($resena->getTiempoRelativoAttribute()) }}</p>
+                            <p class="text-sm text-gray-600 mt-1">{{ $resena->comentario }}</p>
+                        </div>
                     @endforeach
-                    <div class="border-b border-gray-100 pb-3">
-                        <div class="flex justify-between items-start">
-                            <p class="text-sm font-medium text-gray-800">María G.</p>
-                            <span class="text-yellow-500 text-2xl">★★★★★</span>
-                        </div>
-                        <p class="text-xs text-gray-500">Hace 2 semanas</p>
-                        <p class="text-sm text-gray-600 mt-1">Rápido, prolijo y muy amable. Solucionó la pérdida en el mismo día.</p>
-                    </div>
-    
-                    <div class="border-b border-gray-100 pb-3">
-                        <div class="flex justify-between items-start">
-                            <p class="text-sm font-medium text-gray-800">Diego P.</p>
-                            <span class="text-yellow-500 text-2xl">★★★★★</span>
-                        </div>
-                        <p class="text-xs text-gray-500">Hace 1 mes</p>
-                        <p class="text-sm text-gray-600 mt-1">Excelente trabajo y precio justo. Lo recomiendo.</p>
-                    </div>
-    
-                    <div>
-                        <div class="flex justify-between items-start">
-                            <p class="text-sm font-medium text-gray-800">Lucía R.</p>
-                            <span class="text-yellow-500 text-2xl">★★★★☆</span>
-                        </div>
-                        <p class="text-xs text-gray-500">Hace 2 meses</p>
-                        <p class="text-sm text-gray-600 mt-1">Muy buen trabajo, aunque tardó un poco más de lo previsto.</p>
-                    </div>
                 </div>
     
                 <!-- CTA -->
@@ -187,8 +162,95 @@
                 </a>
             </div>
         </div>
-        
 
+        {{-- Modal Ver Detalle --}}
+        <div id="modal-ver-perfil" class="{{ $modal_ver_detalle ? 'fixed inset-0 bg-black/50 flex items-center justify-center z-50' : 'hidden' }}">
+            <div class="bg-white w-4/5 max-w-4xl max-h-[90vh] flex flex-col rounded-2xl p-5 shadow-xl">
+                <div class="flex justify-between items-center pb-3 border-b border-gray-100 shrink-0">
+                    <h3 class="font-bold text-lg">Confirmar presupuesto</h3>
+                    <button wire:click="Mostrar_modal_ver_detalle()" class="text-gray-400 text-xl">✕</button>
+                </div>
+                <main class="overflow-y-auto flex-1 pr-2 mt-4 space-y-4 pb-4">
+        
+                <!-- Encabezado -->
+                <div class="bg-white rounded-xl shadow-sm p-2">
+                    <div class="flex items-start gap-3">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-bold text-lg shrink-0">{{ $presupuesto->reparador->iniciales}}</div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <div class="mr-4">
+                                    <h2 class="font-semibold text-gray-800">{{ $presupuesto->reparador->apellido . ', ' . $presupuesto->reparador->nombre }}</h2>
+                                    <p class="text-sm text-gray-500">
+                                        @foreach($presupuesto->reparador->especialidades as $especialidad)
+                                            <label for="">{{ $especialidad->nombre}}</label>
+                                        @endforeach
+                                        {{ $presupuesto->reparador->domicilio }}
+                                    </p>
+                                </div>
+                                <p class="text-xl font-bold text-red-600">  ${{ $montototal }}</p>
+                            </div>
+                            <div class="flex items-center gap-1 mt-1">
+                                <span class="text-yellow-500">{{ $presupuesto->reparador?->estrellas_texto }}</span>
+                                <span class="text-xs text-gray-500">({{ $presupuesto->reparador->total_resenas }} reseñas)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Trabajo asociado -->
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <h3 class="font-semibold text-gray-700 mb-2">Solicitud asociada</h3>
+                    <p class="text-sm font-medium text-gray-800">{{ $presupuesto->solicitud->descripcion}}</p>
+                    <p class="text-sm font-medium text-gray-800">{{ $solicitud->direccion }} - {{ $solicitud->localidad }} - {{ date('d/m/Y', strtotime($solicitud->created_at))}}</p>
+                    {{-- <p class="text-xs text-gray-500">Plomería · Belgrano, CABA · 15/10/2026</p> --}}
+                    <a href="cliente-detalle-solicitud.html" class="text-sm text-red-600 font-medium mt-2 inline-block">Ver solicitud →</a>
+                </div>
+        
+                <!-- Desglose -->
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <h3 class="font-semibold text-gray-700 mb-3">Desglose del presupuesto</h3>
+                    <div class="space-y-2 text-sm">
+
+                        @if($items)
+                            @foreach ($items as $item)
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">{{ $item->concepto}}</span>
+                                    <span class="text-gray-800 font-medium">${{ $item->monto}}</span>
+                                </div>
+                            @endforeach
+                        @endif
+                        <div class="flex justify-between border-t border-gray-200 pt-2 mt-2">
+                            <span class="font-semibold text-gray-800">Total</span>
+                            <span class="font-bold text-green-600 text-base">{{ $montototal }}</span>
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Condiciones -->
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <h3 class="font-semibold text-red-700 mb-2">Condiciones</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>⏱ Plazo estimado: <strong>{{ $presupuesto->plazo_dias }} día/s</strong></li>
+                        <li>🛡 Garantía: <strong>{{ $presupuesto->garantia_meses }} meses</strong></li>
+                        <li>💳 Forma de pago: efectivo o transferencia</li>
+                        <li>📅 Disponibilidad: a partir del 18/10/2026</li>
+                    </ul>
+                </div>
+        
+                <!-- Notas del reparador -->
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <h3 class="font-semibold text-gray-700 mb-2">Notas del reparador</h3>
+                    <p class="text-sm text-gray-600">{{ $presupuesto->comentario }}</p>
+                </div>
+        
+                <!-- Acciones -->
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <a href="{{ route('reparador-perfil') }}" class="bg-yellow-100 flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver Perfil</a>
+                    <button onclick="document.getElementById('modal-aceptar').classList.remove('hidden')" class="flex-1 bg-green-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700">Aceptar presupuesto</button>
+                </div>
+                </main>
+            </div>
+        </div>
     </main>
 
     <!-- Modal confirmar aceptación -->

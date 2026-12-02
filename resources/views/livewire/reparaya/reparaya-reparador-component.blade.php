@@ -25,16 +25,23 @@
                     <p class="text-sm text-gray-500">
                         {{ ucfirst($solicitud->especialidad->nombrecategoria) }} · {{ $solicitud->localidad }} · {{ $solicitud->direccion }}
                     </p>
-                    <span class="text-xs px-2 py-1 rounded-full font-medium bg-green-100 text-green-700">{{ $solicitud->estado }}</span>
+                    <span class="text-xs px-2 py-1 rounded-full font-medium bg-green-100 text-green-700">{{ ucfirst($solicitud->estado) }}</span>
+                    <span class="text-xs text-center px-2 py-1 rounded-full font-medium
+                        {{ $solicitud->estado_del_presupuesto?->estado=='enviado' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}
+                        {{ $solicitud->estado_del_presupuesto?->estado=='creado' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' }}">
+                        Estado del Presupuesto:{{ $solicitud->estado_del_presupuesto?->estado ?? ' Sin presupuesto' }}
+                    </span>
                 </div>
-                <span class="text-xs px-2 py-1 rounded-full font-medium
+                <span class="text-xs text-center px-2 py-1 rounded-full font-medium
                     {{ $solicitud->urgencia=='normal' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}
                     {{ $solicitud->urgencia=='urgente' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' }}
-                    {{ $solicitud->urgencia=='muy_urgente' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600' }}">
-                    Prioridad
+                    {{ $solicitud->urgencia=='muy urgente' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600' }}">
+                    Prioridad <br>{{ $solicitud->urgencia }}
                 </span>
+                
             </div>
             <p class="text-sm text-gray-600 mt-2">{{ $solicitud->descripcion }}</p>
+            {{-- <p class="text-sm text-gray-600 mt-2">Estado del Presupuesto:{{ $solicitud->estado_del_presupuesto?->estado ?? ' Sin presupuesto' }}</p> --}}
             <div class="flex flex-col sm:flex-row gap-2 mt-3">
                 <button wire:click="MostrarModalEnviarPresupuesto({{ $solicitud->id }})" onclick="document.getElementById('modal-presupuesto').classList.remove('hidden'); setTimeout(inicializarMapa, 100)" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
                     Enviar presupuesto
@@ -166,7 +173,7 @@
                     </button>
                     <div class="col-6">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Monto</label>
-                        <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="$ 0" wire:model="montototal" disabled>
+                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="$ 0" wire:model="montototal" disabled>
                     </div>
                 </div>
                 @if($items)
@@ -202,7 +209,7 @@
                         @foreach ($items as $item)
                         <tr>
                             <td>{{ $item->concepto}}</td>
-                            <td>{{ $item->monto}}</td>
+                            <td class="text-right">{{ $item->monto}}</td>
                             <td>
                                 <div class="flex justify-center">
                                     <button wire:click="edit({{ $item->id }})" class=" bg-blue-300 hover:bg-blue-400 text-black-900 font-bold py-1 px-1 mt-1 ml-1 rounded">
@@ -248,10 +255,12 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
                 <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Descripción" wire:model="concepto">
+                @error('concepto') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Monto</label>
-                <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="$ 0" wire:model="monto">
+                <input type="text" inputmode="decimal" wire:model="monto" x-mask:dynamic="$money($input, '.', '', 2)" placeholder="0.00" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                {{-- <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="$ 0" wire:model="monto"> --}}
             </div>
             <button class="w-full bg-emerald-600 text-white py-2 rounded-lg font-medium hover:bg-emerald-700" wire:click="save()">Guardar Item</button>
         </div>
@@ -271,19 +280,19 @@
         </div>
     </div>
 
-        <!-- Modal PreguntarCambiarEstadoPresupuesto -->
-        <div id="modal-PreguntarCambiarEstadoPresupuesto" class="{{ $PreguntarCambiarEstadoPresupuesto ? 'fixed inset-0 bg-black/50 flex items-center justify-center z-50' : 'hidden' }}">
-            <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
-                <div class="flex justify-between items-center">
-                    <h3 class="font-bold text-lg">Enviar Presupuesto Preparado</h3>
-                    <button wire:click="$set('PreguntarCambiarEstadoPresupuesto', false)" class="text-gray-400 text-xl">✕</button>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Está seguro de enviar al cliente el presupuesto? Una vez realizada esta acción ya no podrá modificar el mismo!</label>
-                </div>
-                <button class="w-full bg-emerald-600 text-white py-2 rounded-lg font-medium hover:bg-emerald-700"  wire:click="CambiarEstado('enviado')">Enviar presupuesto</button>
+    <!-- Modal PreguntarCambiarEstadoPresupuesto -->
+    <div id="modal-PreguntarCambiarEstadoPresupuesto" class="{{ $PreguntarCambiarEstadoPresupuesto ? 'fixed inset-0 bg-black/50 flex items-center justify-center z-50' : 'hidden' }}">
+        <div class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-lg">Enviar Presupuesto Preparado</h3>
+                <button wire:click="$set('PreguntarCambiarEstadoPresupuesto', false)" class="text-gray-400 text-xl">✕</button>
             </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Está seguro de enviar al cliente el presupuesto? Una vez realizada esta acción ya no podrá modificar el mismo!</label>
+            </div>
+            <button class="w-full bg-emerald-600 text-white py-2 rounded-lg font-medium hover:bg-emerald-700"  wire:click="CambiarEstado('enviado')">Enviar presupuesto</button>
         </div>
+    </div>
 
     <script>
         let mapCliente = null;

@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Reparaya;
 
 use App\Models\Reparaya\Solicitud;
 use App\Models\Reparaya\Presupuesto;
+use App\Models\Reparaya\PresupuestoItem;
 use Livewire\Component;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,7 +32,9 @@ class PresupuestosComponent extends Component
     public $presupuesto_estimado = '';
     public $fotos = [];
 
-    public $modal_ver_perfil=false;
+    public $items, $montototal;
+
+    public $modal_ver_perfil=false, $modal_ver_detalle=false;
 
     protected $rules = [
         'titulo'               => 'required|string|max:150',
@@ -127,5 +130,11 @@ class PresupuestosComponent extends Component
     }
 
     public function Mostrar_modal_ver_perfil() { $this->modal_ver_perfil = !$this->modal_ver_perfil ; }
+    
+    public function Mostrar_modal_ver_detalle($presupuesto_id) { $this->modal_ver_detalle = !$this->modal_ver_detalle ; 
+        $this->items = PresupuestoItem::where('presupuesto_id' , $presupuesto_id)->get();
+        $this->montototal = number_format($this->items->sum('monto'),2,'.','');
+        // dd($presupuesto_id);
+    }
 
 }

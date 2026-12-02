@@ -13,8 +13,8 @@ class ReparayaReparadorComponent extends Component
     public $solicitudes;
     public $solicitud_id;
     public $mostrarDetalle=false, $mostrarNuevoItem=false, $PreguntarCambiarEstado=false, $mostrarEnviarPresupuesto=false, $PreguntarCambiarEstadoPresupuesto=false;
-    public $items;
-    public $presu_solicitud_id;
+    public $items, $item_id;
+    public $presupuesto_id;
     public $concepto, $monto, $montototal;
     public $presupuesto;
     public $estado_presupuesto;
@@ -53,62 +53,65 @@ class ReparayaReparadorComponent extends Component
             ->where('estado','<>','cancelada')
             ->orderByDesc('created_at')
             ->get();
-        
         return view('livewire.reparaya.reparaya-reparador-component')->extends('layouts.reparaya');
     }
 
     public function crearPresupuesto() {
-        $a = Presupuesto::where('id', $this->solicitud_id)
-        ->where('reparador_id',5)
-        ->get();
-        
-        if(count($a) == 0) {
-            $a = Presupuesto::create([
-                'solicitud_id' => $this->solicitud_id, 
-                // 'reparador_id'=>auth()->user()->id,
-                'reparador_id'=>5,
-                'moneda_id'=>1,
-                'monto'=>0,
-                'plazo_dias'=>1,
-                'estado'=>'creado'
-            ]);
-            $this->presu_solicitud_id = $a->id;
-        } else {
-            session()->flash('message', 'Ya existe un presupuesto creado para esta solicitud.');
-        }
+        $presupuesto = Presupuesto::firstOrCreate(
+            [
+                'solicitud_id' => $this->solicitud_id,
+                'reparador_id' => 5, // O auth()->id()
+            ], 
+            [
+                'solicitud_id' => $this->solicitud_id,
+                'moneda_id'  => 1,
+                'monto'      => 0,
+                'plazo_dias' => 1,
+                'estado'     => 'creado',
+            ]
+        );
+    
+        $this->presupuesto_id = $presupuesto->id;
     }
 
     public function cargaritems($solicitud_id) {
         $this->mostrarDetalle = true ;
         $this->solicitud_id = $solicitud_id;
+        $presupuesto = Presupuesto::where('solicitud_id', $this->solicitud_id)
+            ->where('reparador_id', 5)
+            ->first();
+        $this->presupuesto_id = $presupuesto->id;
+
         $this->ActualizarItems();
-        if($this->items->count() > 0) {   
-            $this->presu_solicitud_id = $solicitud_id;
-        }
-        $this->estado_presupuesto = $this->getEstado();
+        /*if($this->items->count() > 0) {   
+            $this->presupuesto_id = $solicitud_id;
+        }*/
+        $this->estado_presupuesto = $this->getEstadoPresupuesto();
         $this->modificable = $this->getModificable();
+        $this->mostrarNuevoItem = false ;
     }
 
-    public function getModificable() {
-        switch ($this->getEstado()) {
-            case 'creado': return true;
-            case 'preparado': return true;
-            case 'enviado': return false;
-            case 'rechazado': return false;
-            case 'aceptado': return false;
-            case 'vencido': return false;
-        }
+    public function getModificable(): bool {
+        
+        return in_array($this->getEstadoPresupuesto(), ['creado', 'preparado','No generado aún']);
     }
-    public function getEstado() {
+
+    public function getEstadoPresupuesto() {
         $this->presupuesto = Presupuesto::where('solicitud_id',$this->solicitud_id)
         ->where('reparador_id',5)
         ->get();
-        return $this->presupuesto[0]['estado'];
+        if(isset($this->presupuesto[0]['estado'])) {
+            $this->estado_presupuesto = $this->presupuesto[0]['estado'];
+        } else {
+            $this->estado_presupuesto = 'No generado aún';
+        }
+        return $this->estado_presupuesto;  
     }
 
     public function edit($id) {
         $this->mostrarNuevoItem = true;
         if($id) {
+            $this->item_id = $id;   // Carga el id del item con el que está trabajando
             $item = PresupuestoItem::find($id);
             $this->concepto = $item->concepto;
             $this->monto = $item->monto;
@@ -129,31 +132,60 @@ class ReparayaReparadorComponent extends Component
     }
 
     public function save() {
+        $this->mostrarNuevoItem = false ;
+        if($this->getEstadoPresupuesto()=='No generado aún') { $this->crearPresupuesto(); }
         if($this->getModificable()) {
-            $this->mostrarNuevoItem = false ;
-            $item = PresupuestoItem::create(['presupuesto_id'=>$this->solicitud_id, 'concepto'=>$this->concepto, 'monto'=>$this->monto]);
+            $this->validate([
+                'concepto'     => 'required|string|min:0', // Usa numeric si lleva decimales (ej. 1500.50) o integer si es entero
+                'monto'     => 'required|numeric|min:0',
+            ]);
+            // dd($this->presupuesto_id);
+            $item = PresupuestoItem::updateOrCreate(
+                ['id' => $this->item_id], // Si $this->item_id es null, crea uno nuevo; si tiene ID, lo actualiza
+                [
+                    'presupuesto_id' => $this->presupuesto_id,
+                    'concepto'       => $this->concepto,
+                    'monto'          => $this->monto,
+                ]
+            );
+    
+            // Limpia las propiedades del formulario después de guardar
             $this->ActualizarItems();
+            $this->reset(['item_id', 'concepto', 'monto']);
         } else {    
             session()->flash('messageerror', 'El presupuesto no se puede modificar.');
         }
     }
 
     public function ActualizarItems() {
-        $this->items = PresupuestoItem::where('presupuesto_id' , $this->solicitud_id)->get();
+        $this->items = PresupuestoItem::where('presupuesto_id' , $this->presupuesto_id)->get();
         $this->montototal = number_format($this->items->sum('monto'),2,'.','');
+        $presupuesto = Presupuesto::where('solicitud_id', $this->solicitud_id)
+            ->where('reparador_id', 5)
+            ->update(['monto' => $this->montototal, ]
+        );
     }
 
     public function CambiarEstado($NuevoEstado) {
         if($this->getModificable()) {
-            Presupuesto::where('solicitud_id',$this->solicitud_id)
+            if($NuevoEstado==='preparado') {
+                Presupuesto::where('solicitud_id',$this->solicitud_id)
                 ->where('reparador_id',5)
                 ->update([
                     'estado' => $NuevoEstado,
-                    'comentario' => $this->comentario,
-                    'monto'=> (float) $this->montototal,
-                    'plazo_dias' => $this->plazo_dias,
-                    'garantia_meses' => $this->garantia_meses
                 ]);
+                dd('listo');
+            } else {
+                Presupuesto::where('solicitud_id',$this->solicitud_id)
+                    ->where('reparador_id',5)
+                    ->update([
+                        'estado' => $NuevoEstado,
+                        'comentario' => $this->comentario,
+                        'monto'=> (float) $this->montototal,
+                        'plazo_dias' => $this->plazo_dias,
+                        'garantia_meses' => $this->garantia_meses
+                    ]);
+                }
                 session()->flash('message', 'Estado Actualizado.');
         } else {    
             session()->flash('messageerror', 'El presupuesto no se puede modificar.');
@@ -163,6 +195,7 @@ class ReparayaReparadorComponent extends Component
     }
 
     public function preguntar_cambiar_estado() { $this->PreguntarCambiarEstado = true ; }
+    
     public function preguntar_cambiar_estado_presupuesto() { 
         $validatedData = $this->validate([
             'montototal'     => 'required|string|min:0', // Usa numeric si lleva decimales (ej. 1500.50) o integer si es entero
@@ -181,5 +214,6 @@ class ReparayaReparadorComponent extends Component
         ->get('monto');
         $this->montototal = number_format($montoAux[0]['monto'],2,',','.');
         $this->mostrarEnviarPresupuesto = !$this->mostrarEnviarPresupuesto;
+        $this->modificable = $this->getModificable();
     }
 }

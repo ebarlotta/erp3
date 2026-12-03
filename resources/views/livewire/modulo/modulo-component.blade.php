@@ -77,15 +77,19 @@
                 </div>
 
                 <!-- Gráfico de Ventas -->
-                <div class="bg-white p-4 rounded-lg shadow" wire:ignore>
+                <div class="bg-white p-4 rounded-lg shadow" wire:ignore="">
                     <h3 class="text-lg font-semibold mb-2">Compras x Áreas</h3>
-                    <canvas id="compras_areas" width="400" height="200"></canvas>
+                    <div class="mx-auto" style="position: relative; height: 3250px; width: 350px;">
+                        <canvas id="compras_areas"></canvas>
+                    </div>
                 </div>
 
                 <!-- Gráfico de Ventas -->
-                <div class="bg-white p-4 rounded-lg shadow" wire:ignore>
+                <div class="bg-white p-4 rounded-lg shadow" wire:ignore="">
                     <h3 class="text-lg font-semibold mb-2">Compras x Cuentas</h3>
-                    <canvas id="compras_cuentas" width="400" height="200"></canvas>
+                    <div class="mx-auto" style="position: relative; height: 3250px; width: 350px;">
+                        <canvas id="compras_cuentas" width="400" height="200"></canvas>
+                    </div>
                 </div>
 
             </div>
@@ -106,14 +110,14 @@
                 data: {
                     labels: @json($compras['labels']),
                     datasets: [{
-                            label: 'Enzo',
+                            label: 'Compras',
                             data: @json($compras['data']),
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                            borderColor: 'rgba(75, 192, 192, 1)',
+                            backgroundColor: 'rgba(175, 192, 92, 0.2)',
+                            borderColor: 'rgba(175, 192, 92, 1)',
                             borderWidth: 2
                         },
                         {
-                            label: 'Data',
+                            label: 'Ventas',
                             data: @json($ventas['data']),
                             backgroundColor: 'rgba(75, 192, 192, 0.2)',
                             borderColor: 'rgba(75, 192, 192, 1)',
@@ -135,42 +139,84 @@
                 }
             });
 
-            var ctx = document.getElementById('compras_areas').getContext('2d');
-            var myChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: @json($compras_areas['labels']),
-                    datasets: [{
-                            label: 'Data',
-                            data: @json($compras_areas['data']),
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                            borderColor: 'rgba(75, 192, 192, 1)',
-                            borderWidth: 2
-                        },
-                        {
-                            label: 'Data',
-                            data: @json($ventas['data']),
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                            borderColor: 'rgba(75, 192, 192, 1)',
-                            borderWidth: 2,
-                            fill: {
-                                target: 'origin',
-                                above: 'rgb(255, 0, 0)', // Area will be red above the origin
-                                below: 'rgb(0, 0, 255)' // And blue below the origin
-                            }
-                        }
-                    ]
-                },
-                options: {
-                    scales: {
-                        y: {
-                            beginAtZero: true
-                        }
-                    }
-                }
-            });
+ var ctx = document.getElementById('compras_areas').getContext('2d');
+var myChart = new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: @json($compras_areas['labels']),
+        datasets: [{
+            label: 'Compras x áreas',
+            data: @json($compras_areas['data']),
+            backgroundColor: [
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(153, 102, 255, 0.7)',
+                'rgba(255, 159, 64, 0.7)'
+            ],
+            borderColor: [
+                'rgba(75, 192, 192, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
 
-            var ctx = document.getElementById('compras_cuentas').getContext('2d');
+
+
+var ctx = document.getElementById('compras_cuentas').getContext('2d');
+var myChart = new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: @json($compras_cuentas['labels']),
+        datasets: [{
+            label: 'Compras x cuenta',
+            data: @json($compras_cuentas['data']),
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.7)',
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(153, 102, 255, 0.7)',
+                'rgba(255, 159, 64, 0.7)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top',
+            }
+        }
+    }
+});
+
+
+
+
+
+            /*var ctx = document.getElementById('compras_cuentas').getContext('2d');
             var myChart = new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -203,7 +249,7 @@
                         }
                     }
                 }
-            });
+            });*/
 
             var ctx = document.getElementById('ventas').getContext('2d');
             var myChart = new Chart(ctx, {

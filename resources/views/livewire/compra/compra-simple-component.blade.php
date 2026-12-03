@@ -25,12 +25,12 @@
 
                 <div class="w-3/4" style="display: flex; justify-content: space-around; margin: auto;">
                   <a href="VentaSimple?Compras">
-                    <img src="{{ asset('images/billetera-ingreso.jpg')}}" width="150px" alt="Ingresos" class="rounded-xl">
-                    <label for="">Ingresos</label>
+                    <img src="{{ asset('images/billetera-egreso.jpg')}}" width="150px"  alt="" class="rounded-xl">
+                    <label for="">Egresos / Compras</label>
                   </a>
                   <a href="VentaSimple?Ventas">
-                    <img src="{{ asset('images/billetera-egreso.jpg')}}" width="150px"  alt="" class="rounded-xl">
-                    <label for="">Egresos</label>
+                    <img src="{{ asset('images/billetera-ingreso.jpg')}}" width="150px" alt="Ingresos" class="rounded-xl">
+                    <label for="">Ingresos / Ventas </label>
                   </a>
                   <a href="VentaSimple?Ventas">
                     <img src="{{ asset('images/billetera-factura.jpg')}}" width="150px"  alt="" class="rounded-xl">

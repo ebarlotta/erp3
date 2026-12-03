@@ -51,26 +51,22 @@ class ModuloComponent extends Component
                 } else { $this->porc = 1; }
 
                 $this->modulos=Modulo::find($empresa_modulos);
-                // dd($this->modulos);
+                
+                $this->compras = $this->obtenerDatosGrafico('comprobantes', 'NetoComp',12);
+                $this->ventas  = $this->obtenerDatosGrafico('ventas', 'NetoComp',12);
 
                 $this->compras_areas = $this->obtenerDatosGrafico2('comprobantes', 'NetoComp', 'area_id', 'areas', 12);
-                $this->compras_cuentas = $this->obtenerDatosGrafico2('comprobantes', 'NetoComp', 'cuenta_id', 'cuentas', 12);
-
-                $this->compras = $this->obtenerDatosGrafico('comprobantes', 'NetoComp',12);
-                $this->ventas = $this->obtenerDatosGrafico('ventas', 'NetoComp',12);
-                
-
+                $this->compras_cuentas = $this->obtenerDatosGrafico2('comprobantes', 'NetoComp', 'cuenta_id', 'cuentas', 12);                
+                //dd($this->compras);
                 return view('livewire.modulo.modulo-component')->extends('layouts.adminlte')->section('content');
-                // return view('livewire.modulo.modulo-component',$this->modulos)->extends('layouts.adminlte')->section('content');
             } else { return view('livewire.solicitarhabilitarmodulo')->extends('layouts.adminlte'); }
         } else {
-            // dd(Auth::user()->id);
             return view('livewire.llevaralogin')->extends('layouts.adminlte');
 
-            $empresas= EmpresaUsuario::where('user_id',$userid)->get();
-            $empresa_modulos = EmpresaModulo::where('empresa_id',session('empresa_id'))->get('modulo_id');
+            // $empresas= EmpresaUsuario::where('user_id',$userid)->get();
+            // $empresa_modulos = EmpresaModulo::where('empresa_id',session('empresa_id'))->get('modulo_id');
 
-            return view('livewire.empresa.empresa-component')->extends('layouts.adminlte');
+            // return view('livewire.empresa.empresa-component')->extends('layouts.adminlte');
         }
     }
 

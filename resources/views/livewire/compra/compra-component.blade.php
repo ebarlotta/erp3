@@ -414,7 +414,7 @@
 												</select></div>
 											<div class="px-2 grid text-left">
 												<label style="font-size: 80%;" wire:click="ActualizarProveedores()">Proveedor</label>
-												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfproveedor" wire:change="$set('gfdetalle', 'Todos'); gfiltro()">
+												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfproveedor" wire:change="gfiltro()">
 													<option value=""></option>
 													@foreach ($proveedores as $proveedor)
 														<option value="{{ $proveedor->id }}">

@@ -91,17 +91,16 @@ class ReparayaReparadorComponent extends Component
         $this->mostrarNuevoItem = false ;
     }
 
-    public function getModificable(): bool {
-        
+    public function getModificable(): bool {    
         return in_array($this->getEstadoPresupuesto(), ['creado', 'preparado','No generado aún']);
     }
 
     public function getEstadoPresupuesto() {
         $this->presupuesto = Presupuesto::where('solicitud_id',$this->solicitud_id)
         ->where('reparador_id',5)
-        ->get();
-        if(isset($this->presupuesto[0]['estado'])) {
-            $this->estado_presupuesto = $this->presupuesto[0]['estado'];
+        ->first();
+        if(isset($this->presupuesto['estado'])) {
+            $this->estado_presupuesto = $this->presupuesto['estado'];
         } else {
             $this->estado_presupuesto = 'No generado aún';
         }

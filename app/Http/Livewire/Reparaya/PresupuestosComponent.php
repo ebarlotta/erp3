@@ -19,6 +19,8 @@ class PresupuestosComponent extends Component
 
     use WithFileUploads;
 
+    public $solicitudId;
+    
     public $solicitud;
     public $presupuestos;
 
@@ -34,7 +36,7 @@ class PresupuestosComponent extends Component
 
     public $items, $montototal;
 
-    public $modal_ver_perfil=false, $modal_ver_detalle=false;
+    public $modal_ver_perfil=false, $modal_ver_detalle=false, $modal_solicitud_agregada=false;
 
     protected $rules = [
         'titulo'               => 'required|string|max:150',
@@ -55,27 +57,32 @@ class PresupuestosComponent extends Component
             'fotos.*.max' => 'Cada imagen no debe pesar más de 2MB.',
         ];
 
-    public function render(Request $request) {
+    public function mount($solicitud) { $this->solicitudId = $solicitud;
+    }
+
+    public function render() {
         //dd($request);
         $user = Auth::user()->id;
         $this->categorias = \App\Models\Reparaya\Categorias::where('empresa_id', 1)->get();
 
-        if($request->solicitud<>0) {
-            $this->solicitud = Solicitud::where('id', $request->solicitud)
+        // dd($request->solicitud);
+        if( $this->solicitudId<>0) {
+            $this->solicitud = Solicitud::where('id', $this->solicitudId)
                 ->where('cliente_id', $user)
                 ->first();
-                // dd($presupuesto[0]->presupuestos);
+                //  dd($presupuesto[0]->presupuestos);
 
             //$this->presupuestos = Presupuesto::with('reparador')
-            $this->presupuestos = Presupuesto::where('solicitud_id','=',$request->solicitud)
+            $this->presupuestos = Presupuesto::where('solicitud_id','=', $this->solicitudId)
             ->where('estado','enviado')
+            ->orwhere('estado','aceptado')
             ->orderby('monto','asc')
             ->get();
             // dd($this->presupuestos->first()->reparador);
             //dd($this->presupuestos);
             //return view('livewire.reparaya.listado-presupuestos-component')->extends('layouts.reparaya');
-        //} else {
-        //    return view('livewire.reparaya.presupuestos-component')->extends('layouts.reparaya');
+        } else {
+            return view('livewire.reparaya.presupuestos-component')->extends('layouts.reparaya');
         }
         return view('livewire.reparaya.listado-presupuestos-component')->extends('layouts.reparaya');
 
@@ -119,6 +126,7 @@ class PresupuestosComponent extends Component
         }
 
         session()->flash('success', 'Solicitud publicada correctamente.');
+        $this->modal_solicitud_agregada = true; // Muestra el modal
 
         // Reset form fields
         $this->reset(['categoria_id', 'titulo', 'descripcion', 'direccion', 'localidad', 'urgencia', 'presupuesto_estimado', 'fotos']);
@@ -131,10 +139,40 @@ class PresupuestosComponent extends Component
 
     public function Mostrar_modal_ver_perfil() { $this->modal_ver_perfil = !$this->modal_ver_perfil ; }
     
-    public function Mostrar_modal_ver_detalle($presupuesto_id) { $this->modal_ver_detalle = !$this->modal_ver_detalle ; 
+    public function Mostrar_modal_ver_detalle($presupuesto_id) { 
+        $this->modal_ver_detalle = !$this->modal_ver_detalle ; 
         $this->items = PresupuestoItem::where('presupuesto_id' , $presupuesto_id)->get();
         $this->montototal = number_format($this->items->sum('monto'),2,'.','');
         // dd($presupuesto_id);
     }
 
+    public function AceptarPresupuesto() {
+        $presupuesto = Presupuesto::where('solicitud_id',$this->solicitudId)->first();
+        if( isset($presupuesto['estado']) ) {
+            
+            if(in_array($presupuesto['estado'] , ['creado', 'preparado', 'enviado', 'No generado aún'])) {
+                $presupuesto->update(['estado' => 'aceptado']);
+                session()->flash('message', 'Estado Actualizado.');
+                $this->modal_ver_detalle = false ;
+                $this->modal_ver_perfil = false ;
+
+            }
+            // if($this->getModificable()) {
+            //     if($NuevoEstado==='enviado') {
+            //         Presupuesto::where('solicitud_id',$this->solicitudId)
+            //         ->where('reparador_idaaaa',5)
+            //         ->update([
+            //             'estado' => $NuevoEstado,
+            //         ]);
+            //         dd('listo');
+            //     }             
+        } else {    
+            session()->flash('messageerror', 'El presupuesto no se puede modificar.');
+        }
+        $this->PreguntarCambiarEstadoPresupuesto = false;
+    }
+
+    public function getModificable(): bool {    
+        return in_array($this->getEstadoPresupuesto(), ['creado', 'preparado','No generado aún']);
+    }
 }

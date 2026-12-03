@@ -1,11 +1,12 @@
 <div>
     <body class="text-gray-300 min-h-screen bg-slate-900">
         <!-- Overlay -->
-        <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+        {{-- <div id="overlay" class="overlay" onclick="toggleMenu()"></div> --}}
 
         <div class="flex">
         
             <x-project_header></x-project_header>
+            termina
 
         <!-- Main Content -->
         <main class="flex-1 p-8">

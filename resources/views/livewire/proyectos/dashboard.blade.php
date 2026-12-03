@@ -61,7 +61,7 @@
                 <h3 class="text-base md:text-lg font-semibold text-white mb-4">Tus Proyectos</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                     @forelse($projects as $project)
-                        <a href="{{ route('projects.product-backlog', $project->id) }}" class="project-card bg-slate-800 rounded-xl p-4 md:p-6 border border-slate-700 cursor-pointer hover:border-slate-600">
+                        <a href="{{ route('proyectos.product-backlog', $project->id) }}" class="project-card bg-slate-800 rounded-xl p-4 md:p-6 border border-slate-700 cursor-pointer hover:border-slate-600">
                             <div class="flex items-start justify-between mb-4">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 md:w-10 md:h-10 rounded-lg flex items-center justify-center" style="background-color: {{ $project->color }}20">
@@ -91,6 +91,9 @@
                                     </span>
                                 </div>
                                 <span class="text-slate-500">{{ number_format($project->total_hours ?? 0, 1) }}h</span>
+                            </div>
+                            <div class="grid items-end">
+                                <span class="text-red-400 text-right text-md" title="Eliminar Proyecto">●</span>
                             </div>
                         </a>
                     @empty

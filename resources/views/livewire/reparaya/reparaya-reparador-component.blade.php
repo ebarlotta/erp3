@@ -2,6 +2,97 @@
 <head>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>       
+
+        /* Contenedor principal de la tarjeta */
+        .confetti-card {
+            position: relative;
+            /* width: 340px; */
+            padding: 40px 25px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            overflow: hidden; /* Evita que el confeti se salga de la tarjeta */
+        }
+
+        /* Capa del confeti en el fondo */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Permite hacer clic a través del confeti */
+            z-index: 1;
+        }
+
+        /* Contenido de la tarjeta por encima del confeti */
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #ff5e62, #ff9966);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 94, 98, 0.4);
+        }
+
+        /* Estilo y animación de cada pieza de confeti */
+        .confetti {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            opacity: 0.85;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+            transform: translateY(-20px) rotate(0deg);
+            opacity: 1;
+            }
+            100% {
+            transform: translateY(420px) rotate(720deg);
+            opacity: 0;
+            }
+        }
+    </style>
+    
 </head>
     <main class="p-4 max-w-3xl mx-auto space-y-4">
         <!-- Filtros -->
@@ -18,20 +109,32 @@
         <h2 class="font-semibold text-gray-700">Solicitudes disponibles</h2>
 
     @foreach($solicitudes as $solicitud)
-        <div wire:key="solicitud-{{ $solicitud->id }}" class="bg-white rounded-xl p-4 shadow-sm">
-            <div class="flex justify-between items-start">
-                <div>
-                    <h3 class="font-semibold text-gray-800">{{ $solicitud->titulo }}</h3>
-                    <p class="text-sm text-gray-500">
-                        {{ ucfirst($solicitud->especialidad->nombrecategoria) }} · {{ $solicitud->localidad }} · {{ $solicitud->direccion }}
-                    </p>
-                    <span class="text-xs px-2 py-1 rounded-full font-medium bg-green-100 text-green-700">{{ ucfirst($solicitud->estado) }}</span>
-                    <span class="text-xs text-center px-2 py-1 rounded-full font-medium
-                        {{ $solicitud->estado_del_presupuesto?->estado=='enviado' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}
-                        {{ $solicitud->estado_del_presupuesto?->estado=='creado' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' }}">
-                        Estado del Presupuesto:{{ $solicitud->estado_del_presupuesto?->estado ?? ' Sin presupuesto' }}
-                    </span>
-                </div>
+    <div wire:key="solicitud-{{ $solicitud->id }}" class="bg-white rounded-xl p-4 shadow-sm {{ $solicitud->estado_del_presupuesto?->estado == 'aceptado' ? ' confetti-card' : '' }}">
+        <div class="flex justify-between items-start">
+            @if($solicitud->estado_del_presupuesto?->estado == 'aceptado')
+                <div class="confetti-container" id="confetti-container"></div>
+            @endif
+            <div>
+                <h3 class="font-semibold text-gray-800">{{ $solicitud->titulo }}</h3>
+                <p class="text-sm text-gray-500">
+                    {{ ucfirst($solicitud->especialidad->nombrecategoria) }} · {{ $solicitud->localidad }} · {{ $solicitud->direccion }}
+                </p>
+                <span class="text-xs px-2 py-1 rounded-full font-medium bg-green-100 text-green-700">{{ ucfirst($solicitud->estado) }}</span>
+                
+                @php
+                    $estadoPresupuesto = $solicitud->estado_del_presupuesto?->estado;
+                    $claseBadge = match($estadoPresupuesto) {
+                        'aceptado', 'enviado' => 'bg-green-100 text-green-700',
+                        'creado' => 'bg-yellow-100 text-yellow-700',
+                        'rechazado' => 'bg-red-100 text-red-700',
+                        default => 'bg-gray-100 text-gray-600',
+                    };
+                @endphp
+    
+                <span class="text-xs text-center px-2 py-1 rounded-full font-medium {{ $claseBadge }}">
+                    Estado del Presupuesto: {{ $estadoPresupuesto ?? 'Sin presupuesto' }}
+                </span>
+            </div>
                 <span class="text-xs text-center px-2 py-1 rounded-full font-medium
                     {{ $solicitud->urgencia=='normal' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}
                     {{ $solicitud->urgencia=='urgente' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' }}
@@ -39,6 +142,36 @@
                     Prioridad <br>{{ $solicitud->urgencia }}
                 </span>
                 
+
+
+
+                
+
+                {{-- <div class="confetti-card">
+                    <!-- Contenedor donde se generará el confeti -->
+                    <div class="confetti-container" id="confetti-container"></div>
+                
+                    <!-- Contenido principal -->
+                    <div class="card-content">
+                      <div class="icon">🎉</div>
+                      <h2>¡Felicidades!</h2>
+                      <p>Has desbloqueado un nuevo logro. ¡Disfruta de tu recompensa especial!</p>
+                      <button class="btn" onclick="lanzarMasConfeti()">¡Celebrar!</button>
+                    </div>
+                  </div> --}}
+                
+                 
+
+
+
+
+
+
+
+
+
+
+
             </div>
             <p class="text-sm text-gray-600 mt-2">{{ $solicitud->descripcion }}</p>
             {{-- <p class="text-sm text-gray-600 mt-2">Estado del Presupuesto:{{ $solicitud->estado_del_presupuesto?->estado ?? ' Sin presupuesto' }}</p> --}}
@@ -325,13 +458,6 @@
         // Llamar al abrir el modal
         // Modificar el botón que abre el modal para que ejecute inicializarMapa()
 
-
-
-
-
-
-
-
         function abrirModalImagen(src) {
         const modal = document.getElementById('modalImagen');
         const imagen = document.getElementById('imagenDetalle');
@@ -366,6 +492,42 @@
     });
 
 
+    const container = document.getElementById('confetti-container');
+    const colors = ['#ff5e62', '#ff9966', '#f9d423', '#4facfe', '#00f2fe', '#a18cd1', '#43e97b'];
+
+    function crearConfeti(cantidad) {
+        for (let i = 0; i < cantidad; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+
+        // Posición horizontal aleatoria
+        confetti.style.left = Math.random() * 100 + '%';
+        
+        // Color aleatorio
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Tamaño y forma aleatoria (cuadrados, rectángulos o círculos)
+        const size = Math.random() * 8 + 6 + 'px';
+        confetti.style.width = size;
+        confetti.style.height = Math.random() > 0.5 ? size : (parseFloat(size) * 0.6) + 'px';
+        if (Math.random() > 0.7) confetti.style.borderRadius = '50%';
+
+        // Duración y retraso aleatorio para que caigan de forma natural
+        confetti.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+        confetti.style.animationDelay = (Math.random() * 3) + 's';
+
+        container.appendChild(confetti);
+        }
+    }
+
+    // Función extra al hacer clic en el botón
+    function lanzarMasConfeti() {
+        container.innerHTML = ''; // Reinicia el confeti
+        crearConfeti(45);
+    }
+
+    // Iniciar con 35 piezas de confeti
+    crearConfeti(35);
 
     </script>
 

@@ -424,7 +424,7 @@ Route::prefix('proyectos')->name('proyectos.')->group(function () {
 
     //Product Backlog
     // En web.php
-    // Route::get('/product-backlog/{project}', ProductBacklog::class)->name('projects.product-backlog');
+    // Route::get('/product-backlog/{project}', ProductBacklog::class)->name('proyectos.product-backlog');
     Route::get('/product-backlog/{project}',ProductBacklog::class)->name('product-backlog');
 });
 

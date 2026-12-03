@@ -677,7 +677,7 @@ class CompraComponent extends Component
                 if ($this->gfiva) $sql=$sql ? $sql=$sql." and iva_id=" . $this->gfiva : " iva_id=" . $this->gfiva;
                 if ($this->gfdetalle<>null) {
 
-                    if ($this->gfdetalle<>"Todos") $sql=$sql . " and detalle='" . $this->gfdetalle. "'";
+                    if ($this->gfdetalle=="Todos") $sql=$sql . " and detalle='" . $this->gfdetalle. "'";
                 }
                 if ($this->gfarea) $sql=$sql ? $sql=$sql." and area_id=" . $this->gfarea : " area_id=" . $this->gfarea;
                 if ($this->gfcuenta) $sql=$sql ? $sql=$sql." and cuenta_id=" . $this->gfcuenta : " cuenta_id=" . $this->gfcuenta;

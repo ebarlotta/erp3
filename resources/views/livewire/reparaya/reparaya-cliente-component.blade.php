@@ -12,7 +12,7 @@
                 <p class="text-xs text-gray-500">Abiertas</p>
             </div>
             <div class="bg-white rounded-xl p-3 text-center shadow-sm">
-                <p class="text-2xl font-bold text-client-accent">{{ $resumen['con_presupuestos'] }}</p>
+                <p class="text-2xl font-bold text-client-accent">{{ $resumen['con presupuestos'] }}</p>
                 <p class="text-xs text-gray-500">Presupuestos</p>
             </div>
             <div class="bg-white rounded-xl p-3 text-center shadow-sm">

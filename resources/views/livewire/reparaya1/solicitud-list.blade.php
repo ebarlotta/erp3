@@ -4,7 +4,7 @@
        <select wire:model.live="filtroEstado" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
            <option value="">Todos los estados</option>
            <option value="abierta">Abiertas</option>
-           <option value="con_presupuestos">Con presupuestos</option>
+           <option value="con presupuestos">Con presupuestos</option>
            <option value="adjudicada">Adjudicadas</option>
            <option value="finalizada">Finalizadas</option>
        </select>

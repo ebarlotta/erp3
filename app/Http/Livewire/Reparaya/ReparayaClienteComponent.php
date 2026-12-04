@@ -44,7 +44,7 @@ class ReparayaClienteComponent extends Component
             'fotos.*.max' => 'Cada imagen no debe pesar más de 2MB.',
         ];
 
-    public $resumen = ['abiertas' => 0,'con_presupuestos' => 0,'finalizadas'   => 0,];
+    public $resumen = ['abiertas' => 0,'con presupuestos' => 0,'finalizadas'   => 0,];
     public $solicitudes = [];
     public $categorias = [];
     
@@ -62,7 +62,7 @@ class ReparayaClienteComponent extends Component
             ->get();
         $this->resumen = [
             'abiertas'      => $this->solicitudes->where('estado', 'abierta')->count(),
-            'con_presupuestos' => $this->solicitudes->where('estado', 'con_presupuestos')->count(),
+            'con presupuestos' => $this->solicitudes->where('estado', 'con presupuestos')->count(),
             'finalizadas'   => $this->solicitudes->where('estado', 'finalizada')->count(),
         ];
         return view('livewire.reparaya.reparaya-cliente-component')->extends('layouts.reparaya')->with([

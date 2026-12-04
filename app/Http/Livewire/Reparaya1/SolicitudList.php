@@ -43,7 +43,7 @@ class SolicitudList extends Component
 
         // Si es reparador, ve las abiertas/con presupuestos que no haya presupuestado
         if ($user->role === 'reparador') {
-            $query->whereIn('estado', ['abierta', 'con_presupuestos'])
+            $query->whereIn('estado', ['abierta', 'con presupuestos'])
                 ->whereDoesntHave('presupuestos', fn ($q) => $q->where('reparador_id', $user->id));
         }
 

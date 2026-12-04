@@ -75,7 +75,7 @@ class Solicitud extends Model
 
     public function scopeDisponiblesPara($query, int $reparadorId)
     {
-        return $query->whereIn('estado', ['abierta', 'con_presupuestos'])
+        return $query->whereIn('estado', ['abierta', 'con presupuestos'])
             ->whereDoesntHave('presupuestos', function ($q) use ($reparadorId) {
                 $q->where('reparador_id', $reparadorId);
             });

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use App\Models\Reparaya\Pagos;
 
 class Reparadores extends Model
 {
@@ -67,17 +68,20 @@ class Reparadores extends Model
 
     public function presupuestos()
     {
-        return $this->hasMany(Presupuesto::class);
+        return $this->hasMany(Presupuesto::class,'reparador_id');
     }
 
-    public function solicitudesAsignadas()
-    {
+    public function solicitudesAsignadas() {
+        return $this->hasMany(Presupuesto::class, 'reparador_id')
+        ->join('actor_reparador', 'actor_reparador.id', '=', 'repa_presupuestos.reparador_id'); // Ajusta el nombre exacto de tu tabla de presupuestos
+        //->select('repa_presupuestos.*', 'actor_reparador.zona');
+
         return $this->hasMany(Presupuesto::class, 'reparador_id');
+
     }
 
-    public function pagos()
-    {
-        return $this->hasMany(Pago::class);
+    public function pagos() {
+        return $this->hasMany(Pagos::class,'reparador_id');
     }
 
     /* ============================================================
@@ -191,7 +195,7 @@ class Reparadores extends Model
             'trabajos_activos'        => $trabajosActivos,
             'trabajos_semana'         => $this->solicitudesAsignadas()
                 ->whereIn('estado', ['asignada', 'en_proceso'])
-                ->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])
+                ->whereBetween('repa_presupuestos.created_at', [now()->startOfWeek(), now()->endOfWeek()])
                 ->count(),
         ];
     }
@@ -302,6 +306,7 @@ class Reparadores extends Model
      */
     public function solicitudesPorZona(int $limite = 6): array
     {
+        // dd($rows = $this->solicitudesAsignadas()->get());
         $rows = $this->solicitudesAsignadas()
             ->select('zona', DB::raw('COUNT(*) as total'))
             ->whereNotNull('zona')
@@ -346,10 +351,16 @@ class Reparadores extends Model
      */
     public function solicitudesDisponibles()
     {   
-        return Solicitud::disponibles()
-            ->where('especialidad', $this->especialidad)
-            ->where('reparador_id', null)
-            ->orderByDesc('created_at');
+        //->where('especialidad', $this->especialidad)
+        //->where('reparador_id', null)
+        return Solicitud::disponiblesPara(auth()->user()->id)
+        ->orderByDesc('created_at')
+        ->get();
+
+        // return Solicitud::disponibles()
+        //    ->where('especialidad', $this->especialidad)
+        //    ->where('reparador_id', null)
+        //    ->orderByDesc('created_at');
     }
 
     public function getEstrellasTextoAttribute() {

@@ -8,23 +8,23 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="bg-white rounded-xl p-3 shadow-sm">
                 <p class="text-xs text-gray-500">Ingresos del mes</p>
-                <p class="text-xl font-bold text-repair">$185.000</p>
-                <p class="text-xs text-green-600">▲ 12% vs mes anterior</p>
+                <p class="text-xl font-bold text-repair">$ {{ $datos['kpis']['ingresos_mes'] }}</p>
+                <p class="text-xs text-green-600">▲ {{ $datos['kpis']['variacion_ingresos'] }}  % vs mes anterior</p>
             </div>
             <div class="bg-white rounded-xl p-3 shadow-sm">
                 <p class="text-xs text-gray-500">Presupuestos aceptados</p>
-                <p class="text-xl font-bold text-repair">68%</p>
-                <p class="text-xs text-gray-500">17 de 25 enviados</p>
+                <p class="text-xl font-bold text-repair">{{ $datos['kpis']['porcentaje_aceptados'] }} %</p>
+                <p class="text-xs text-gray-500">{{ $datos['kpis']['presupuestos_aceptados'] }} de {{ $datos['kpis']['presupuestos_enviados'] }} enviados</p>
             </div>
             <div class="bg-white rounded-xl p-3 shadow-sm">
                 <p class="text-xs text-gray-500">Calificación</p>
-                <p class="text-xl font-bold text-repair">4.7 ★</p>
-                <p class="text-xs text-gray-500">48 reseñas</p>
+                <p class="text-xl font-bold text-repair">{{ $datos['kpis']['calificacion'] }} ★</p>
+                <p class="text-xs text-gray-500">{{ $datos['kpis']['total_resenas'] }} reseñas</p>
             </div>
             <div class="bg-white rounded-xl p-3 shadow-sm">
                 <p class="text-xs text-gray-500">Trabajos activos</p>
-                <p class="text-xl font-bold text-repair">5</p>
-                <p class="text-xs text-gray-500">2 esta semana</p>
+                <p class="text-xl font-bold text-repair"> {{ $datos['kpis']['trabajos_activos'] }} </p>
+                <p class="text-xs text-gray-500">{{ $datos['kpis']['trabajos_semana'] }} esta semana</p>
             </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-1">
@@ -61,9 +61,10 @@
         const REPAIR_DARK = '#006633';
         const WARN = '#FFD20A';
         const GRAY = '#9CA3AF';
-
+        
+        const datos = @json($datos);
         // Datos de ejemplo (luego vendrán de Laravel vía json)
-        const datos = {
+        /*const datos = {
             meses: ['May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct'],
             ingresos: [120000, 145000, 130000, 165000, 170000, 185000],
             enviados: [18, 22, 20, 25, 24, 25],
@@ -72,7 +73,7 @@
             resenasMes: [3, 5, 4, 6, 5, 7],
             zonas: ['Belgrano', 'Palermo', 'Núñez', 'Colegiales', 'V. López', 'Otros'],
             solicitudesZona: [12, 9, 7, 5, 4, 3]
-        };
+        };*/
 
         // A · Ingresos mensuales (línea + área)
         new Chart(document.getElementById('chartIngresos'), {
@@ -186,25 +187,25 @@
 
         // F · Solicitudes por zona (barras horizontales)
         new Chart(document.getElementById('chartZonas'), {
-            type: 'bar',
-            data: {
-                labels: datos.zonas,
-                datasets: [{
-                    label: 'Solicitudes',
-                    data: datos.solicitudesZona,
-                    backgroundColor: 'rgba(0,140,69,0.7)',
-                    borderColor: REPAIR,
-                    borderWidth: 1,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
-            }
-        });
+    type: 'bar',
+    data: {
+        labels: datos.zonas.labels, // <-- Accede al arreglo de etiquetas ["CENTRO"]
+        datasets: [{
+            label: 'Solicitudes',
+            data: datos.zonas.data,   // <-- Accede al arreglo de valores [3]
+            backgroundColor: 'rgba(0,140,69,0.7)',
+            borderColor: REPAIR,
+            borderWidth: 1,
+            borderRadius: 6
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+});
     </script>
 </div>

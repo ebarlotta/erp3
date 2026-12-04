@@ -46,7 +46,7 @@ class PresupuestoForm extends Component
             'estado'         => 'enviado',
         ]);
 
-        $this->solicitud->update(['estado' => 'con_presupuestos']);
+        $this->solicitud->update(['estado' => 'con presupuestos']);
 
         session()->flash('success', 'Presupuesto enviado.');
 

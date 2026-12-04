@@ -337,6 +337,7 @@ use App\Http\Livewire\Reparaya\ReparayaReparadorComponent;
 use App\Http\Livewire\Reparaya\ReparayaReparadorDashboardComponent;
 
 Route::prefix('reparaya')->name('reparaya.')->middleware(['auth'])->group(function () {
+    Route::get('/cliente', ReparayaClienteComponent::class)->name('reparaya');
     Route::get('/cliente', ReparayaClienteComponent::class)->name('reparaya.cliente');
     Route::get('/cliente/solicitud/{solicitud}', PresupuestosComponent::class)->name('reparaya.cliente.solicitud');
     Route::get('/cliente/store', PresupuestosComponent::class)->name('cliente.store');

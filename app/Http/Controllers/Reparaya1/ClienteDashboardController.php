@@ -19,7 +19,7 @@ class ClienteDashboardController extends Controller
 // dd($solicitudes);
         $resumen = [
             'abiertas'      => $solicitudes->where('estado', 'abierta')->count(),
-            'con_presupuestos' => $solicitudes->where('estado', 'con_presupuestos')->count(),
+            'con presupuestos' => $solicitudes->where('estado', 'con presupuestos')->count(),
             'finalizadas'   => $solicitudes->where('estado', 'finalizada')->count(),
         ];
 

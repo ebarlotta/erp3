@@ -5,11 +5,10 @@ namespace App\Http\Livewire\Reparaya;
 use Livewire\Component;
 use App\Models\Reparaya\Reparadores;
 use App\Models\Reparaya\Solicitud;
+use App\Models\Reparaya\SolicitudFoto;
 use App\Models\Reparaya\PresupuestoItem;
 use App\Models\Reparaya\Presupuesto;
-class ReparayaReparadorComponent extends Component
-{
-
+class ReparayaReparadorComponent extends Component {
     public $solicitudes;
     public $solicitud_id;
     public $mostrarDetalle=false, $mostrarNuevoItem=false, $PreguntarCambiarEstado=false, $mostrarEnviarPresupuesto=false, $PreguntarCambiarEstadoPresupuesto=false;
@@ -20,40 +19,32 @@ class ReparayaReparadorComponent extends Component
     public $estado_presupuesto;
     public $modificable;
     public $plazo_dias, $garantia_meses, $comentario;
+    public $fotos = [];
 
-    
-    public function dashboard()
-    {
+    public function dashboard() {
         $reparador = auth()->user()->reparador;
         $datos     = $reparador->datosDashboard();
-
         return view('reparador-dashboard', compact('reparador', 'datos'));
     }
 
-    public function panel()
-    {
+    public function panel() {
         $reparador   = auth()->user()->reparador;
         $solicitudes = $reparador->solicitudesDisponibles()->get();
-
         return view('reparador-panel', compact('reparador', 'solicitudes'));
     }
 
-    public function perfil(Reparador $reparador)
-    {
+    public function perfil(Reparador $reparador) {
         $reparador->load(['especialidades', 'resenas' => fn ($q) => $q->latest()->limit(3)]);
-
         return view('reparador-perfil', compact('reparador'));
     }
 
-
-    public function render()
-    {
+    public function render() {
         $reparador = Reparadores::where('id',5)->get();
         $this->solicitudes = Solicitud::where('estado','<>','finalizada')
             ->where('estado','<>','cancelada')
             ->orderByDesc('created_at')
             ->get();
-        return view('livewire.reparaya.reparaya-reparador-component')->extends('layouts.reparaya');
+        return view('livewire.reparaya.reparaya-reparador-component')->extends('layouts.reparaya-reparador');
     }
 
     public function crearPresupuesto() {
@@ -70,25 +61,24 @@ class ReparayaReparadorComponent extends Component
                 'estado'     => 'creado',
             ]
         );
-    
         $this->presupuesto_id = $presupuesto->id;
     }
 
     public function cargaritems($solicitud_id) {
+        $presupuesto = null;
         $this->mostrarDetalle = true ;
         $this->solicitud_id = $solicitud_id;
         $presupuesto = Presupuesto::where('solicitud_id', $this->solicitud_id)
             ->where('reparador_id', 5)
             ->first();
-        $this->presupuesto_id = $presupuesto->id;
-
-        $this->ActualizarItems();
-        /*if($this->items->count() > 0) {   
-            $this->presupuesto_id = $solicitud_id;
-        }*/
-        $this->estado_presupuesto = $this->getEstadoPresupuesto();
-        $this->modificable = $this->getModificable();
-        $this->mostrarNuevoItem = false ;
+        if($presupuesto) {
+            $this->presupuesto_id = $presupuesto->id;
+            $this->ActualizarItems();
+            $this->estado_presupuesto = $this->getEstadoPresupuesto();
+            $this->modificable = $this->getModificable();
+            $this->mostrarNuevoItem = false ;
+            $this->fotos = SolicitudFoto::where('solicitud_id',$this->solicitud_id)->get('path');
+        }
     }
 
     public function getModificable(): bool {    
@@ -119,6 +109,7 @@ class ReparayaReparadorComponent extends Component
             $this->monto = '';
         }
     }
+
     public function delete($id) {
         if($this->getModificable()) {
             $item = PresupuestoItem::find($id);
@@ -138,7 +129,6 @@ class ReparayaReparadorComponent extends Component
                 'concepto'     => 'required|string|min:0', // Usa numeric si lleva decimales (ej. 1500.50) o integer si es entero
                 'monto'     => 'required|numeric|min:0',
             ]);
-            // dd($this->presupuesto_id);
             $item = PresupuestoItem::updateOrCreate(
                 ['id' => $this->item_id], // Si $this->item_id es null, crea uno nuevo; si tiene ID, lo actualiza
                 [
@@ -147,7 +137,6 @@ class ReparayaReparadorComponent extends Component
                     'monto'          => $this->monto,
                 ]
             );
-    
             // Limpia las propiedades del formulario después de guardar
             $this->ActualizarItems();
             $this->reset(['item_id', 'concepto', 'monto']);
@@ -167,20 +156,20 @@ class ReparayaReparadorComponent extends Component
 
     public function CambiarEstado($NuevoEstado) {
         if($this->getModificable()) {
+            // dd( $this->montototal,);
             if($NuevoEstado==='preparado') {
                 Presupuesto::where('solicitud_id',$this->solicitud_id)
                 ->where('reparador_id',5)
                 ->update([
                     'estado' => $NuevoEstado,
                 ]);
-                dd('listo');
             } else {
                 Presupuesto::where('solicitud_id',$this->solicitud_id)
                     ->where('reparador_id',5)
                     ->update([
                         'estado' => $NuevoEstado,
                         'comentario' => $this->comentario,
-                        'monto'=> (float) $this->montototal,
+                        'monto'=> $this->montototal,
                         'plazo_dias' => $this->plazo_dias,
                         'garantia_meses' => $this->garantia_meses
                     ]);
@@ -210,8 +199,10 @@ class ReparayaReparadorComponent extends Component
         $this->solicitud_id = $solicitud_id;
         $montoAux = Presupuesto::where('solicitud_id',$this->solicitud_id)
         ->where('reparador_id',5)
-        ->get('monto');
-        $this->montototal = number_format($montoAux[0]['monto'],2,',','.');
+        ->first();
+        //dd($montoAux);
+        $this->montototal = $montoAux->monto;
+        // $this->montototal = number_format($montoAux[0]['monto'],2,',','.');
         $this->mostrarEnviarPresupuesto = !$this->mostrarEnviarPresupuesto;
         $this->modificable = $this->getModificable();
     }

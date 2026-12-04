@@ -31,7 +31,7 @@ class ReparayaClienteComponent extends Component
         'descripcion'          => 'required|string|min:20',
         'direccion'            => 'required|string|max:200',
         'localidad'            => 'required|string|max:100',
-        'urgencia'             => 'required|in:normal,urgente,muy_urgente',
+        'urgencia'             => 'required|in:normal,urgente,muy urgente',
         'presupuesto_estimado' => 'nullable|numeric|min:0',
         'fotos.*'              => 'image|mimes:jpeg,png,jpg,webp|max:5120', // 5 MB
         'fotos' => 'nullable|array|max:5', // Máximo 5 fotos

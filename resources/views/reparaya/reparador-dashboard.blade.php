@@ -19,8 +19,9 @@
             <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold">R</div>
         </div>
     </header>
-    <a href="{{ route('reparaya.solicitudes.index')}} " class="block w-full bg-repair text-white text-center py-3 rounded-xl font-medium transition">
-        solicitudes
+
+    <a href="{{ route('reparaya.reparaya.reparador.presupuestos')}}" class="block w-full bg-client text-white bg-blue-600 text-center py-3 rounded-xl font-medium transition mt-2">
+        + Solicitudesaaa
     </a>
 
     <main class="p-4 max-w-5xl mx-auto space-y-4 pb-10">

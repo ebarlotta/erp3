@@ -60,7 +60,7 @@
                         <option value="">Selecciona una...</option>
                         <option value="normal">Normal</option>
                         <option value="urgente">Urgente (48hs)</option>
-                        <option value="muy_urgente">Muy urgente (24hs)</option>
+                        <option value="muy urgente">Muy urgente (24hs)</option>
                     </select>
                     @error('urgencia') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                 </div>

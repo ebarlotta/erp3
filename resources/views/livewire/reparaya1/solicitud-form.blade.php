@@ -41,7 +41,7 @@
                <select wire:model="urgencia" class="w-full border border-gray-300 rounded-lg px-3 py-2">
                    <option value="normal">Normal</option>
                    <option value="urgente">Urgente (48hs)</option>
-                   <option value="muy_urgente">Muy urgente (24hs)</option>
+                   <option value="muy urgente">Muy urgente (24hs)</option>
                </select>
            </div>
            <div>

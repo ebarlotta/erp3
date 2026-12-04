@@ -334,14 +334,16 @@ Route::view('/reparador-dashboard', 'reparaya.reparador-dashboard')->name('repar
 use App\Http\Livewire\Reparaya\ReparayaClienteComponent;
 use App\Http\Livewire\Reparaya\PresupuestosComponent;
 use App\Http\Livewire\Reparaya\ReparayaReparadorComponent;
+use App\Http\Livewire\Reparaya\ReparayaReparadorDashboardComponent;
 
 Route::prefix('reparaya')->name('reparaya.')->middleware(['auth'])->group(function () {
-    Route::get('/reparaya', ReparayaClienteComponent::class)->name('reparaya.cliente');
+    Route::get('/cliente', ReparayaClienteComponent::class)->name('reparaya.cliente');
     Route::get('/cliente/solicitud/{solicitud}', PresupuestosComponent::class)->name('reparaya.cliente.solicitud');
     Route::get('/cliente/store', PresupuestosComponent::class)->name('cliente.store');
     
 
-    Route::get('/reparador', ReparayaReparadorComponent::class)->name('reparaya.reparador');
+    Route::get('/reparador/presupuestos', ReparayaReparadorComponent::class)->name('reparaya.reparador.presupuestos');
+    Route::get('/reparador', ReparayaReparadorDashboardComponent::class)->name('reparaya.reparador');
 
 
     // Route::get('/', [DashboardController::class, 'index'])->name('reparaya.cliente.dashboard');

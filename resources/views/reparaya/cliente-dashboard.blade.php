@@ -74,8 +74,7 @@
         @endforelse
     </div>
     
-    <a href="{{ route('cliente-dashboard')}} " class="block w-full bg-repair text-white text-center py-3 rounded-xl font-medium transition">
-        {{-- <a href="{{ route('reparaya.reparador.dashboard')}} " class="block w-full bg-repair text-white text-center py-3 rounded-xl font-medium transition"> --}}
+    {{-- <a href="{{ route('cliente-dashboard')}} " class="block w-full bg-repair text-white text-center py-3 rounded-xl font-medium transition">
         Menú Reparador
-    </a>
+    </a> --}}
 </main>

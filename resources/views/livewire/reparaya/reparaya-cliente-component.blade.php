@@ -1,30 +1,30 @@
-<div class="px-2 text-center justify-center space-y-4">
-<a href="{{ route('reparaya.reparaya.cliente.solicitud',0) }}" class="block w-full bg-client text-white text-center py-3 rounded-xl font-medium transition mt-2">
-    + Nueva solicitud
-</a>
-{{-- <button onclick="{{ route('reparaya.reparaya.cliente.solicitud',0) }}" class="mt-3 w-full bg-client text-white text-center py-3 rounded-xl font-medium transition">+ Nueva solicitud</button> --}}
+<div class="space-y-3 text-left sm:max-w-[50%] sm:mx-auto">
 
-    <!-- Resumen rápido -->
-    <div class="grid grid-cols-3 gap-3">
-        <div class="bg-white rounded-xl p-3 text-center shadow-sm">
-            <p class="text-2xl font-bold text-client">{{ $resumen['abiertas'] }}</p>
-            <p class="text-xs text-gray-500">Abiertas</p>
-        </div>
-        <div class="bg-white rounded-xl p-3 text-center shadow-sm">
-            <p class="text-2xl font-bold text-client-accent">{{ $resumen['con_presupuestos'] }}</p>
-            <p class="text-xs text-gray-500">Presupuestos</p>
-        </div>
-        <div class="bg-white rounded-xl p-3 text-center shadow-sm">
-            <p class="text-2xl font-bold text-green-600">{{ $resumen['finalizadas'] }}</p>
-            <p class="text-xs text-gray-500">Finalizadas</p>
-        </div>
-    </div>
+    <div class="px-2 text-center justify-center space-y-4">
+        <a href="{{ route('reparaya.reparaya.cliente.solicitud',0) }}" class="block w-full bg-client text-white text-center py-3 rounded-xl font-medium transition mt-2">
+            + Nueva solicitud
+        </a>
 
-    <h2 class="font-semibold text-gray-700 mt-2">Mis solicitudes</h2>
+        <!-- Resumen rápido -->
+        <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm">
+                <p class="text-2xl font-bold text-client">{{ $resumen['abiertas'] }}</p>
+                <p class="text-xs text-gray-500">Abiertas</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm">
+                <p class="text-2xl font-bold text-client-accent">{{ $resumen['con_presupuestos'] }}</p>
+                <p class="text-xs text-gray-500">Presupuestos</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm">
+                <p class="text-2xl font-bold text-green-600">{{ $resumen['finalizadas'] }}</p>
+                <p class="text-xs text-gray-500">Finalizadas</p>
+            </div>
+        </div>
 
-    <div class="space-y-3 text-left sm:w-max sm:mx-auto">
+        <h2 class="font-semibold text-gray-700 mt-2">Mis solicitudes</h2>
+
         @forelse ($solicitudes as $solicitud)
-            <div class="bg-white rounded-xl p-4 shadow-sm border-l-4 border-client">
+            <div class="bg-white rounded-xl p-4 shadow-sm border-l-4 border-client text-left">
                 <div class="flex justify-between items-start">
                     <div>
                         <h3 class="font-semibold text-gray-800">{{ $solicitud->titulo }}</h3>
@@ -106,7 +106,7 @@
                             <select wire:model="urgencia" class="w-full border border-gray-300 rounded-lg px-3 py-2">
                                 <option value="normal">Normal</option>
                                 <option value="urgente">Urgente (48hs)</option>
-                                <option value="muy_urgente">Muy urgente (24hs)</option>
+                                <option value="muy urgente">Muy urgente (24hs)</option>
                             </select>
                         </div>
                         <div>

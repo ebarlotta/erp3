@@ -108,84 +108,53 @@
         <!-- Solicitudes disponibles -->
         <h2 class="font-semibold text-gray-700">Solicitudes disponibles</h2>
 
-    @foreach($solicitudes as $solicitud)
-    <div wire:key="solicitud-{{ $solicitud->id }}" class="bg-white rounded-xl p-4 shadow-sm {{ $solicitud->estado_del_presupuesto?->estado == 'aceptado' ? ' confetti-card' : '' }}">
-        <div class="flex justify-between items-start">
-            @if($solicitud->estado_del_presupuesto?->estado == 'aceptado')
-                <div class="confetti-container" id="confetti-container"></div>
-            @endif
-            <div>
-                <h3 class="font-semibold text-gray-800">{{ $solicitud->titulo }}</h3>
-                <p class="text-sm text-gray-500">
-                    {{ ucfirst($solicitud->especialidad->nombrecategoria) }} · {{ $solicitud->localidad }} · {{ $solicitud->direccion }}
-                </p>
-                <span class="text-xs px-2 py-1 rounded-full font-medium bg-green-100 text-green-700">{{ ucfirst($solicitud->estado) }}</span>
-                
-                @php
-                    $estadoPresupuesto = $solicitud->estado_del_presupuesto?->estado;
-                    $claseBadge = match($estadoPresupuesto) {
-                        'aceptado', 'enviado' => 'bg-green-100 text-green-700',
-                        'creado' => 'bg-yellow-100 text-yellow-700',
-                        'rechazado' => 'bg-red-100 text-red-700',
-                        default => 'bg-gray-100 text-gray-600',
-                    };
-                @endphp
-    
-                <span class="text-xs text-center px-2 py-1 rounded-full font-medium {{ $claseBadge }}">
-                    Estado del Presupuesto: {{ $estadoPresupuesto ?? 'Sin presupuesto' }}
-                </span>
-            </div>
-                <span class="text-xs text-center px-2 py-1 rounded-full font-medium
-                    {{ $solicitud->urgencia=='normal' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}
-                    {{ $solicitud->urgencia=='urgente' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' }}
-                    {{ $solicitud->urgencia=='muy urgente' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600' }}">
-                    Prioridad <br>{{ $solicitud->urgencia }}
-                </span>
-                
-
-
-
-                
-
-                {{-- <div class="confetti-card">
-                    <!-- Contenedor donde se generará el confeti -->
-                    <div class="confetti-container" id="confetti-container"></div>
-                
-                    <!-- Contenido principal -->
-                    <div class="card-content">
-                      <div class="icon">🎉</div>
-                      <h2>¡Felicidades!</h2>
-                      <p>Has desbloqueado un nuevo logro. ¡Disfruta de tu recompensa especial!</p>
-                      <button class="btn" onclick="lanzarMasConfeti()">¡Celebrar!</button>
+        @foreach($solicitudes as $solicitud)
+            <div wire:key="solicitud-{{ $solicitud->id }}" class="bg-white rounded-xl p-4 shadow-sm {{ $solicitud->estado_del_presupuesto?->estado == 'aceptado' ? ' confetti-card' : '' }}">
+                <div class="flex justify-between items-start">
+                    @if($solicitud->estado_del_presupuesto?->estado == 'aceptado')
+                        <div class="confetti-container" id="confetti-container"></div>
+                    @endif
+                    <div>
+                        <h3 class="font-semibold text-gray-800">{{ $solicitud->titulo }}</h3>
+                        <p class="text-sm text-gray-500">
+                            {{ ucfirst($solicitud->especialidad->nombrecategoria) }} · {{ $solicitud->localidad }} · {{ $solicitud->direccion }}
+                        </p>
+                        <span class="text-xs px-2 py-1 rounded-full font-medium bg-green-100 text-green-700">{{ ucfirst($solicitud->estado) }}</span>
+                        @php
+                            $estadoPresupuesto = $solicitud->estado_del_presupuesto?->estado;
+                            $claseBadge = match($estadoPresupuesto) {
+                                'aceptado', 'enviado' => 'bg-green-100 text-green-700',
+                                'creado' => 'bg-yellow-100 text-yellow-700',
+                                'preparado' => 'bg-orange-100 text-orange-700',
+                                'rechazado' => 'bg-red-100 text-red-700',
+                                default => 'bg-gray-100 text-gray-600',
+                            };
+                        @endphp
+                        <span class="text-xs text-center px-2 py-1 rounded-full font-medium {{ $claseBadge }}">
+                            Estado del Presupuesto: {{ $estadoPresupuesto ?? 'Sin presupuesto' }}
+                        </span>
                     </div>
-                  </div> --}}
-                
-                 
-
-
-
-
-
-
-
-
-
-
-
+                    <span class="text-xs text-center px-2 py-1 rounded-full font-medium
+                        {{ $solicitud->urgencia=='normal' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}
+                        {{ $solicitud->urgencia=='urgente' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' }}
+                        {{ $solicitud->urgencia=='muy urgente' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600' }}">
+                        Prioridad <br>{{ $solicitud->urgencia }}
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600 mt-2">{{ $solicitud->descripcion }}</p>
+                <div class="flex flex-col sm:flex-row gap-2 mt-3">
+                    @if($estadoPresupuesto<>'aceptado')
+                        <button wire:click="MostrarModalEnviarPresupuesto({{ $solicitud->id }})" onclick="document.getElementById('modal-presupuesto').classList.remove('hidden'); setTimeout(inicializarMapa, 100)" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
+                        Enviar presupuesto
+                    </button>
+                    @endif
+                    <button onclick="document.getElementById('modal-detalle').classList.remove('hidden');" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50" wire:click="cargaritems({{ $solicitud->id }})" >
+                        Ver detalle
+                    </button>
+                </div>
             </div>
-            <p class="text-sm text-gray-600 mt-2">{{ $solicitud->descripcion }}</p>
-            {{-- <p class="text-sm text-gray-600 mt-2">Estado del Presupuesto:{{ $solicitud->estado_del_presupuesto?->estado ?? ' Sin presupuesto' }}</p> --}}
-            <div class="flex flex-col sm:flex-row gap-2 mt-3">
-                <button wire:click="MostrarModalEnviarPresupuesto({{ $solicitud->id }})" onclick="document.getElementById('modal-presupuesto').classList.remove('hidden'); setTimeout(inicializarMapa, 100)" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
-                    Enviar presupuesto
-                </button>
-                <button onclick="document.getElementById('modal-detalle').classList.remove('hidden');" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50" wire:click="cargaritems({{ $solicitud->id }})" >
-                    Ver detalle
-                </button>
-            </div>
-        </div>
-    @endforeach
-</main>
+        @endforeach
+    </main>
 
     <!-- Modal presupuesto -->
     <div id="modal-presupuesto" class="{{ $mostrarEnviarPresupuesto ? 'fixed inset-0 bg-black/50 flex items-center justify-center z-50' : 'hidden' }}">
@@ -202,10 +171,9 @@
                 @endif
             <div class="flex justify-between items-center">
                 <h3 class="font-bold text-lg">Enviar presupuesto</h3>
-                
                 <button wire:click="MostrarModalEnviarPresupuesto({{ $solicitud->id }})"  class="text-gray-400 text-xl">✕</button>
-                {{-- <button onclick="document.getElementById('modal-presupuesto').classList.add('hidden')" class="text-gray-400 text-xl">✕</button> --}}
             </div>
+
             <!-- Mapa de ubicación del cliente -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Ubicación aproximada del cliente</label>
@@ -257,29 +225,20 @@
                 <h3 class="font-bold text-lg">Detalles</h3>
                 <span class="text-md px-2 py-1 rounded-full font-large bg-green-100 text-green-700">Presupuesto: {{ $estado_presupuesto }}</span>
                 <button wire:click="$set('mostrarDetalle', false)" class="text-gray-400 text-xl">✕</button>
-                {{-- <button onclick="document.getElementById('modal-detalle').classList.add('hidden')" class="text-gray-400 text-xl">✕</button> --}}
             </div>
-
             <div>
                 @if(count($solicitud->fotos))
                     <div class="flex flex-wrap">
-                        @foreach ($solicitud->fotos as $foto)
-                            {{-- <img src="{{ asset('reparaya/'.$foto-  >path) }}" width="100px" height="100px" style="border: 2px solid gray; border-radius: 10px;" class="mx-1 p-2 my-1"> --}}
-                            <img src="{{ asset('reparaya/'.$foto->path) }}" 
-                            width="100px" height="100px" 
-                            style="border: 2px solid gray; border-radius: 10px;" 
-                            class="mx-1 p-2 my-1 cursor-pointer hover:opacity-80 transition-opacity"
-                            onclick="abrirModalImagen(this.src)">
+                        @foreach ($fotos as $foto)
+                            <img src="{{ asset('/'.$foto->path) }}" width="100px" height="100px" style="border: 2px solid gray; border-radius: 10px;" class="mx-1 p-2 my-1 cursor-pointer hover:opacity-80 transition-opacity" onclick="abrirModalImagen(this.src)">
                         @endforeach
                     </div>
                 @else
                     No hay fotos cargadas
                     <img src="{{ asset('images/sin_imagen.jpg')}}">
-
                 @endif
                 @if (session()->has('message'))
-                    <div class="bg-teal-100 border-t-4 border-teal-500 rounded-b text-teal-900 px-4 py-3 shadow-md my-3"
-                        role="alert">
+                    <div class="bg-teal-100 border-t-4 border-teal-500 rounded-b text-teal-900 px-4 py-3 shadow-md my-3" role="alert">
                         <div class="flex">
                             <div>
                                 <p class="text-xm bg-lightgreen">{{ session('message') }}</p>
@@ -304,9 +263,9 @@
                         </svg>
                         <span>Crear Presupuesto</span>
                     </button>
-                    <div class="col-6">
+                    <div class="col-6 text-center">
                         <label class="block text-sm font-medium text-gray-700 mb-1">Monto</label>
-                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="$ 0" wire:model="montototal" disabled>
+                        <input type="text" class="w-full text-center border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="$ 0" wire:model="montototal" disabled>
                     </div>
                 </div>
                 @if($items)
@@ -314,12 +273,6 @@
                     No hay detalles Cargados aún
                 @endif
 
-                {{-- @if($presu_solicitud_id)
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1 mt-3">Descripción del procedimiento</label>
-                        <textarea rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Detalles del presupuesto..."></textarea>
-                    </div>
-                @endif --}}
                 <table class="mt-2">
                     <thead class="bg-blue-400 text-white">
                     <tr>
@@ -407,7 +360,7 @@
                 <button wire:click="$set('PreguntarCambiarEstado', false)" class="text-gray-400 text-xl">✕</button>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Está seguro de cambiar el estado de creado a preparado? Una vez realizada esta acción ya no podrá modificar los items!</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Está seguro de cambiar el estado de Creado a Preparado? Una vez realizada esta acción ya no podrá modificar los items!</label>
             </div>
             <button class="w-full bg-emerald-600 text-white py-2 rounded-lg font-medium hover:bg-emerald-700"  wire:click="CambiarEstado('preparado')">Preparar presupuesto</button>
         </div>

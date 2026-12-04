@@ -18,7 +18,7 @@
                 <span class="col-3 text-center text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full font-medium">{{ $solicitud->presupuestos->count() }} presupuestos</span>
             </div>
             <p class="text-sm text-gray-600 mt-2">{{ $solicitud->descripcion }}</p>
-            <button class="mt-2 text-sm text-blue-600 font-medium">Ver detalle completo →</button>
+            {{-- <button class="mt-2 text-sm text-blue-600 font-medium">Ver detalle completo →</button> --}}
             @endif
         </div>
 
@@ -49,8 +49,7 @@
                                     · {{ $presupuesto->reparador->experiencia_anios }} años exp.</p>
                             </div>
                             <div>
-
-                                <p class="text-lg font-bold text-green-600">${{ number_format($presupuesto->monto, 2, ',', '.') }}</p>
+                                <p class="text-lg font-bold text-green-600 text-right pr-1">${{ number_format($presupuesto->monto, 2, ',', '.') }}</p>
                                 @if($presupuesto->estado=='aceptado')
                                     <button class="flex-1 bg-green-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700 px-3">ACEPTADO</button>
                                 @endif
@@ -66,7 +65,9 @@
                             <span class="bg-gray-100 px-2 py-0.5 rounded-full">🛡 Garantía {{ $presupuesto->garantia_meses }} meses</span>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2 mt-3">
-                            <button onclick="abrirModal('{{ $presupuesto->reparador->apellido . ', ' . $presupuesto->reparador->nombre }}', '{{ $presupuesto->monto }}')" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700">Aceptar presupuesto</button>
+                            @if($presupuesto->estado<>'aceptado')
+                                <button onclick="abrirModal('{{ $presupuesto->reparador->apellido . ', ' . $presupuesto->reparador->nombre }}', '{{ $presupuesto->monto }}')" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700">Aceptar presupuesto</button>
+                            @endif
                             <button wire:click="Mostrar_modal_ver_detalle({{ $presupuesto->id }})" class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver Detalle</button>
                             {{-- <a href="{{ route('cliente-detalle-presupuesto') }}" class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver detalle</a> --}}
                             <button wire:click="Mostrar_modal_ver_perfil()" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  bg-yellow-100 flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver Perfil Reparador</button>
@@ -106,7 +107,7 @@
                                         {{ $presupuesto->reparador->domicilio }}
                                     </p>
                                 </div>
-                                <p class="text-xl font-bold text-red-600">  ${{ $montototal }}</p>
+                                <p class="text-xl font-bold text-red-600 pr-2">$ {{ $montototal }}</p>
                             </div>
                             <div class="flex items-center gap-1 mt-1">
                                 <span class="text-yellow-500">{{ $presupuesto->reparador?->estrellas_texto }}</span>
@@ -285,11 +286,11 @@
                 <h3 class="font-bold text-lg">Confirmar presupuesto</h3>
                 <button onclick="cerrarModal()" class="text-gray-400 text-xl">✕</button>
             </div>
-            <p class="text-sm text-gray-600">Vas a aceptar el presupuesto de <strong id="modal-nombre">-</strong> por <strong id="modal-monto" class="text-green-600">-</strong>.</p>
+            <p class="text-sm text-gray-600">Vas a aceptar el presupuesto de <strong id="modal-nombre">-</strong> por un monto de $ <strong id="modal-monto" class="text-green-600">-</strong>.</p>
             <p class="text-xs text-gray-500">Al aceptar, se notificará al reparador y se habilitará el chat para coordinar.</p>
             <div class="flex flex-col sm:flex-row gap-2 pt-2">
                 <button onclick="cerrarModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-medium hover:bg-gray-50">Cancelar</button>
-                <a wire:click="AceptarPresupuesto()" onclick="cerrarModal()" class="text-center flex-1 bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700">Confirmar Sacar</a>
+                <a wire:click="AceptarPresupuesto()" onclick="cerrarModal()" class="text-center flex-1 bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700">Aceptar</a>
             </div>
         </div>
     </div>

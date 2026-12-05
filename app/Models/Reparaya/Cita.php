@@ -4,6 +4,8 @@ namespace App\Models\Reparaya;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use \App\Models\Geri\Actores\ActorCliente;
+use \App\Models\Reparaya\Reparadores;
 
 class Cita extends Model
 {
@@ -35,12 +37,12 @@ class Cita extends Model
 
     public function cliente()
     {
-        return $this->belongsTo(User::class, 'cliente_id');
+        return $this->belongsTo(ActorCliente::class, 'cliente_id');
     }
 
     public function reparador()
     {
-        return $this->belongsTo(User::class, 'reparador_id');
+        return $this->belongsTo(Reparadores::class, 'reparador_id');
     }
 
     public function resena()

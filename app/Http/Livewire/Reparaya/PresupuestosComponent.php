@@ -14,8 +14,7 @@ use App\Models\Reparaya\Categorias;
 
 use Livewire\WithFileUploads;
 
-class PresupuestosComponent extends Component
-{
+class PresupuestosComponent extends Component{
 
     use WithFileUploads;
 
@@ -38,6 +37,9 @@ class PresupuestosComponent extends Component
 
     public $modal_ver_perfil=false, $modal_ver_detalle=false, $modal_solicitud_agregada=false;
 
+    // En app/Livewire/Reparaya/GestionCitas.php
+    protected $listeners = ['abrir-modal-crear-cita' => 'abrirModalCrear'];
+
     protected $rules = [
         'titulo'               => 'required|string|max:150',
         'categoria_id'         => 'required|exists:categorias,id',
@@ -57,35 +59,24 @@ class PresupuestosComponent extends Component
             'fotos.*.max' => 'Cada imagen no debe pesar más de 2MB.',
         ];
 
-    public function mount($solicitud) { $this->solicitudId = $solicitud;
-    }
+    public function mount($solicitud) { $this->solicitudId = $solicitud; }
 
     public function render() {
-        //dd($request);
         $user = Auth::user()->id;
         $this->categorias = \App\Models\Reparaya\Categorias::where('empresa_id', 1)->get();
-
-        // dd($request->solicitud);
         if( $this->solicitudId<>0) {
             $this->solicitud = Solicitud::where('id', $this->solicitudId)
                 ->where('cliente_id', $user)
                 ->first();
-                //  dd($presupuesto[0]->presupuestos);
-
-            //$this->presupuestos = Presupuesto::with('reparador')
             $this->presupuestos = Presupuesto::where('solicitud_id','=', $this->solicitudId)
             ->where('estado','enviado')
             ->orwhere('estado','aceptado')
             ->orderby('monto','asc')
             ->get();
-            // dd($this->presupuestos->first()->reparador);
-            //dd($this->presupuestos);
-            //return view('livewire.reparaya.listado-presupuestos-component')->extends('layouts.reparaya');
         } else {
             return view('livewire.reparaya.presupuestos-component')->extends('layouts.reparaya');
         }
         return view('livewire.reparaya.listado-presupuestos-component')->extends('layouts.reparaya');
-
     }
 
     public function guardar() {
@@ -157,15 +148,6 @@ class PresupuestosComponent extends Component
                 $this->modal_ver_perfil = false ;
 
             }
-            // if($this->getModificable()) {
-            //     if($NuevoEstado==='enviado') {
-            //         Presupuesto::where('solicitud_id',$this->solicitudId)
-            //         ->where('reparador_idaaaa',5)
-            //         ->update([
-            //             'estado' => $NuevoEstado,
-            //         ]);
-            //         dd('listo');
-            //     }             
         } else {    
             session()->flash('messageerror', 'El presupuesto no se puede modificar.');
         }

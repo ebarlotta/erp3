@@ -58,6 +58,10 @@ class Solicitud extends Model
         return $this->hasMany(Presupuesto::class, 'solicitud_id');
     }
 
+    public function presupuestorelacionado() {
+        return $this->hasOne(Presupuesto::class, 'solicitud_id')->first('id');
+    }
+
     public function estado_del_presupuesto() {
         return $this->hasOne(Presupuesto::class, 'solicitud_id');
     }

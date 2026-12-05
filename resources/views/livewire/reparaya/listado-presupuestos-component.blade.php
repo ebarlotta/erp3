@@ -67,6 +67,10 @@
                         <div class="flex flex-col sm:flex-row gap-2 mt-3">
                             @if($presupuesto->estado<>'aceptado')
                                 <button onclick="abrirModal('{{ $presupuesto->reparador->apellido . ', ' . $presupuesto->reparador->nombre }}', '{{ $presupuesto->monto }}')" class="flex-1  {{ $loop->first ? 'bg-green-600' : 'bg-client bg-client:hover' }}  text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700">Aceptar presupuesto</button>
+                            @else
+                                <button wire:click="$dispatch('abrir-modal-crear-cita', { presupuestoId: {{ $presupuesto->id }} })" class="bg-teal-600 text-white px-4 py-2 rounded-lg">
+                                    Agendar Cita
+                                </button>
                             @endif
                             <button wire:click="Mostrar_modal_ver_detalle({{ $presupuesto->id }})" class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver Detalle</button>
                             {{-- <a href="{{ route('cliente-detalle-presupuesto') }}" class="flex-1 text-center border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">Ver detalle</a> --}}
@@ -74,11 +78,11 @@
                         </div>
                     </div>
                     </div>
-                </div>
+                </div>                
             @endforeach
         @endif
 
-        
+        @livewire('reparaya.gestion-citas-component', ['rol' => 'cliente'])
 
     </main>
 

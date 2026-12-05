@@ -48,6 +48,7 @@
         @endforelse
     </div>
 
+    
     <button onclick="abrirModal()" class="mt-3 mb-3 w-full bg-repair text-white text-center py-3 rounded-xl font-medium transition">Menú Reparador</button>
 
     {{-- <div class="px-2 text-center justify-center space-y-4">

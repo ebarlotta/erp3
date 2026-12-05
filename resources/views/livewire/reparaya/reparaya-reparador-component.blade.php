@@ -147,6 +147,10 @@
                         <button wire:click="MostrarModalEnviarPresupuesto({{ $solicitud->id }})" onclick="document.getElementById('modal-presupuesto').classList.remove('hidden'); setTimeout(inicializarMapa, 100)" class="flex-1 bg-emerald-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-emerald-700">
                         Enviar presupuesto
                     </button>
+                    @else
+                        <button wire:click="$dispatch('abrir-modal-crear-cita', { presupuestoId: {{ $solicitud->presupuestorelacionado()->id }} })" class="bg-teal-600 text-white px-4 py-2 rounded-lg">
+                            Agendar Cita
+                        </button>
                     @endif
                     <button onclick="document.getElementById('modal-detalle').classList.remove('hidden');" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50" wire:click="cargaritems({{ $solicitud->id }})" >
                         Ver detalle
@@ -154,6 +158,15 @@
                 </div>
             </div>
         @endforeach
+        
+        @error('presupuesto_id')
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
+                {{ $message }}
+            </div>
+        @enderror
+
+        @livewire('reparaya.gestion-citas-component', ['rol' => 'reparador'])
+        
     </main>
 
     <!-- Modal presupuesto -->

@@ -68,8 +68,10 @@
                     <option value="{{ $status }}">{{ ucfirst($status) }}</option>
                 @endforeach
             </select>
-                <a href="{{ route('proyectos.product-backlog', $project_id) }}">
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Volver</button>
+            {{ $project_id }}
+                <a href="{{ route('proyectos.product-backlog') }}/project_id?{{ $project_id }}">
+                    {{-- <a href="{{ route('proyectos.product-backlog', $project_id) }}"> --}}
+                    <button type="text" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">Volver</button>
                 </a>
             </div>
         </div>
@@ -77,17 +79,12 @@
 
     <!-- Add Task -->
     <div class="bg-slate-800 rounded-xl p-4 border border-slate-700 mb-6">
-        <form wire:submit="addTask" class="flex gap-3">
-            <input
-                type="text"
-                wire:model="newTaskTitle"
-                placeholder="Nueva tarea..."
-                class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"
-            >
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
-                Agregar
+        {{-- <form wire:submit="addTask" class="flex gap-3"> --}}
+            <input type="text" wire:model="newTaskTitle" placeholder="Nueva tarea..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500">
+            <button wire:click="addTask" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                Agregaraa
             </button>
-        </form>
+        {{-- </form> --}}
     </div>
 
     <!-- Tasks List -->

@@ -40,8 +40,7 @@ use App\Http\Livewire\erp\Venta\AfipComponent;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\EmptyStringException;
 
-class VentaComponent extends Component
-{
+class VentaComponent extends Component {
 
     public $areas, $cuentas, $ivas, $clientes;       // Globales
     public $empresa_id; public $tabActivo=1; public $venta_id;
@@ -79,10 +78,25 @@ class VentaComponent extends Component
     //Listado de filtros
     public $filtro;                 // Comprobantes
 
-    public function render()
-    {
+    public function mount() {
+        $anio = date("Y");
+        if(is_null($this->gfanio)) { $this->gfanio = $anio; }; //La primara vez que inicia revisa si es nulo y en ese caso cambia al año actual, sino no lo toca más
 
+        if ($this->ddesde==null || $this->dhasta==null || $this->cdesde==null || $this->chasta==null || $this->ccdesde==null || $this->cchasta==null ) {
 
+            $anio = date("Y");
+            $this->ddesde = date($anio.'-01-01');
+            $this->dhasta = date($anio.'-12-31');
+            $this->cdesde = date($anio.'-01-01');
+            $this->chasta = date($anio.'-12-31');
+            $this->ccdesde = date($anio.'-01-01');
+            $this->cchasta = date($anio.'-12-31');
+        }
+        
+        $this->ganio = $this->gfanio = $anio;
+    }
+
+    public function render() {
         $guardName = 'web' . session('empresa_id'); $permisoExiste = Permission::where('name', 'ventas.Ver')->where('guard_name', $guardName)->exists();
         if (auth()->check() && $permisoExiste && EmpresaUsuario::PermisoHabilitado('ventas.Ver', $guardName)) {
             if(session('empresa_id')) {

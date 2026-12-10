@@ -293,10 +293,12 @@
 										</div>
 										<div class="w-24 mr-1">
 											<label for="ganio">Año</label><br>
-											<select id="ganio" class="ml-2 w-full rounded-md h-8 leading-none fondogris" wire:model="ganio" style="box-shadow: 2px 2px 5px #999;">
+											<x-select-anio wire:model="ganio" :desde="2013" clase="px-2 rounded-md h-7 py-0 leading-none fondogris" />
+
+											{{-- <select id="ganio" class="ml-2 w-full rounded-md h-8 leading-none fondogris" wire:model="ganio" style="box-shadow: 2px 2px 5px #999;">
 												<option value=""></option>
 												<option value="2026">2026</option>
-                                                <option value="2025">2025</option>
+                                    <option value="2025">2025</option>
 												<option value="2024">2024</option>
 												<option value="2023">2023</option>
 												<option value="2022">2022</option>
@@ -310,7 +312,7 @@
 												<option value="2014">2014</option>
 												<option value="2013">2013</option>
 												<option value="2012">2012</option>
-											</select>
+											</select> --}}
 											@error('ganio') <span class="text-red-500">{{ $message }}</span>@enderror
 										</div>
 										<div class="w-24 mr-1">
@@ -493,9 +495,11 @@
 												</select>
 											</div>
 											<div class="border flex-1">Año<br>
-												<select id="gfanio" class=" rounded-md h-7 py-0 leading-none fondogris" wire:model="gfanio" wire:change="gfiltro()" style="box-shadow: 2px 2px 5px #999;">
+												<x-select-anio wire:model="gfanio" wire:change="gfiltro()" :desde="2013" clase="px-2 rounded-md h-7 py-0 leading-none fondogris" />
+
+												{{-- <select id="gfanio" class=" rounded-md h-7 py-0 leading-none fondogris" wire:model="gfanio" wire:change="gfiltro()" style="box-shadow: 2px 2px 5px #999;">
 													<option value="2026">2026</option>
-                                                    <option value="2025">2025</option>
+                                       <option value="2025">2025</option>
 													<option value="2024">2024</option>
 													<option value="2023">2023</option>
 													<option value="2022">2022</option>
@@ -508,7 +512,7 @@
 													<option value="2015">2015</option>
 													<option value="2014">2014</option>
 													<option value="2013">2013</option>
-												</select>
+												</select> --}}
 											</div>
 											<div class="border flex-1">Asc. C/Saldo<br>
 												<input id="fgascendente" class=" mr-2 rounded-sm py-0" type="checkbox" checked wire:model="fgascendente" wire:change="gfiltro()" style="box-shadow: 2px 2px 5px #999;">
@@ -536,10 +540,12 @@
 										</div>
 										<div class="block mb-4">
 											<label for="danio">Años a incluir </label><br>
-											<select id="danio" class=" text-xs rounded-md h-7 py-0 leading-none" wire:model="danio">
+											<x-select-anio wire:model="danio" :desde="2013" clase="text-xs rounded-md h-7 py-0 leading-none" />
+
+											{{-- <select id="danio" class=" text-xs rounded-md h-7 py-0 leading-none" wire:model="danio">
 												<option value="0">Todos</option>
 												<option value="2026">2026</option>
-                                                <option value="2025">2025</option>
+												<option value="2025">2025</option>
 												<option value="2024">2024</option>
 												<option value="2023">2023</option>
 												<option value="2022">2022</option>
@@ -552,7 +558,7 @@
 												<option value="2015">2015</option>
 												<option value="2014">2014</option>
 												<option value="2013">2013</option>
-											</select>
+											</select> --}}
 										</div>
 									</div>
 								</div>
@@ -603,10 +609,12 @@
 											</div>
 											<div class="block mb-4">
 												<label for="canio">Años a incluir</label><br>
-												<select id="canio" class=" text-xs rounded-md h-7 py-0 leading-none" wire:model="canio">
+												<x-select-anio wire:model="canio" :desde="2013" clase="text-xs rounded-md h-7 py-0 leading-none" />
+
+												{{-- <select id="canio" class=" text-xs rounded-md h-7 py-0 leading-none" wire:model="canio">
 													<option value="0">Todos</option>
 													<option value="2026">2026</option>
-                                                    <option value="2025">2025</option>
+													<option value="2025">2025</option>
 													<option value="2024">2024</option>
 													<option value="2023">2023</option>
 													<option value="2022">2022</option>
@@ -619,7 +627,7 @@
 													<option value="2015">2015</option>
 													<option value="2014">2014</option>
 													<option value="2013">2013</option>
-												</select>
+												</select> --}}
 											</div>
 										</div>
 									</div>
@@ -736,7 +744,9 @@
 														<option value="12">diciembre</option>
 													</select>
 													<label for="lanio">Año</label><br>
-													<select id="lanio" class="mr-4 w-full text-xs rounded-md h-7 leading-none" wire:model="lanio" wire:change="MostrarListadeLibros()">
+													<x-select-anio wire:model="lanio" wire:change="MostrarListadeLibros()" :desde="2013" clase="mr-4 w-full text-xs rounded-md h-7 leading-none" />
+
+													{{-- <select id="lanio" class="mr-4 w-full text-xs rounded-md h-7 leading-none" wire:model="lanio" wire:change="MostrarListadeLibros()">
 														<option value=""></option>
 														<option value="2026">2026</option>
                                                         <option value="2025">2025</option>
@@ -753,7 +763,7 @@
 														<option value="2014">2014</option>
 														<option value="2013">2013</option>
 														<option value="2012">2012</option>
-													</select>
+													</select> --}}
 												</td>
 												<td>
 													<a href="{{ URL::to('/pdf/ivaventas'.'/'.$lanio.'/'.$lmes) }}" target="_blank">

@@ -79,7 +79,7 @@
                 <!-- Gráfico de Ventas -->
                 <div class="bg-white p-4 rounded-lg shadow" wire:ignore="">
                     <h3 class="text-lg font-semibold mb-2">Compras x Áreas</h3>
-                    <div class="mx-auto" style="position: relative; height: 3250px; width: 350px;">
+                    <div class="mx-auto" style="position: relative; height: 500px; width: 100%;">
                         <canvas id="compras_areas"></canvas>
                     </div>
                 </div>
@@ -87,8 +87,15 @@
                 <!-- Gráfico de Ventas -->
                 <div class="bg-white p-4 rounded-lg shadow" wire:ignore="">
                     <h3 class="text-lg font-semibold mb-2">Compras x Cuentas</h3>
-                    <div class="mx-auto" style="position: relative; height: 3250px; width: 350px;">
+                    <div class="mx-auto" style="position: relative; height: 500px; width: 100%;">
                         <canvas id="compras_cuentas" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg shadow" wire:ignore="">
+                    <h3 class="text-lg font-semibold mb-2">Evolución Cuentas - Compras</h3>
+                    <div class="mx-auto" style="position: relative; height: 500px; width: 100%;">
+                        <canvas style="width:100%" id="evolucion_compras"></canvas>
                     </div>
                 </div>
 
@@ -139,117 +146,178 @@
                 }
             });
 
- var ctx = document.getElementById('compras_areas').getContext('2d');
-var myChart = new Chart(ctx, {
-    type: 'pie',
-    data: {
-        labels: @json($compras_areas['labels']),
-        datasets: [{
-            label: 'Compras x áreas',
-            data: @json($compras_areas['data']),
-            backgroundColor: [
-                'rgba(75, 192, 192, 0.2)',
-                'rgba(255, 99, 132, 0.7)',
-                'rgba(54, 162, 235, 0.7)',
-                'rgba(255, 206, 86, 0.7)',
-                'rgba(75, 192, 192, 0.7)',
-                'rgba(153, 102, 255, 0.7)',
-                'rgba(255, 159, 64, 0.7)'
-            ],
-            borderColor: [
-                'rgba(75, 192, 192, 1)',
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)',
-                'rgba(255, 159, 64, 1)'
-            ],
-            borderWidth: 2
-        }]
-    },
-    options: {
-        responsive: true
-    }
-});
-
-
-
-var ctx = document.getElementById('compras_cuentas').getContext('2d');
-var myChart = new Chart(ctx, {
-    type: 'pie',
-    data: {
-        labels: @json($compras_cuentas['labels']),
-        datasets: [{
-            label: 'Compras x cuenta',
-            data: @json($compras_cuentas['data']),
-            backgroundColor: [
-                'rgba(255, 99, 132, 0.7)',
-                'rgba(54, 162, 235, 0.7)',
-                'rgba(255, 206, 86, 0.7)',
-                'rgba(75, 192, 192, 0.7)',
-                'rgba(153, 102, 255, 0.7)',
-                'rgba(255, 159, 64, 0.7)'
-            ],
-            borderColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)',
-                'rgba(255, 159, 64, 1)'
-            ],
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: {
-                position: 'top',
-            }
-        }
-    }
-});
-
-
-
-
-
-            /*var ctx = document.getElementById('compras_cuentas').getContext('2d');
+            var ctx = document.getElementById('compras_areas').getContext('2d');
             var myChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: @json($compras_cuentas['labels']),
-                    datasets: [{
-                            label: 'Data',
-                            data: @json($compras_cuentas['data']),
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                            borderColor: 'rgba(75, 192, 192, 1)',
-                            borderWidth: 2
-                        },
-                        {
-                            label: 'Data',
-                            data: @json($ventas['data']),
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                            borderColor: 'rgba(75, 192, 192, 1)',
-                            borderWidth: 2,
-                            fill: {
-                                target: 'origin',
-                                above: 'rgb(255, 0, 0)', // Area will be red above the origin
-                                below: 'rgb(0, 0, 255)' // And blue below the origin
+            type: 'pie',
+            data: {
+                labels: @json($compras_areas['labels']),
+                datasets: [{
+                    label: 'Compras x áreas',
+                    data: @json($compras_areas['data']),
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        // --- 5 colores nuevos ---
+                        'rgba(46, 204, 113, 0.7)',  // Verde esmeralda
+                        'rgba(231, 76, 60, 0.7)',   // Rojo intenso
+                        'rgba(52, 73, 94, 0.7)',    // Azul pizarra oscuro
+                        'rgba(232, 67, 147, 0.7)',  // Magenta / Fucsia
+                        'rgba(149, 165, 166, 0.7)'  // Gris neutro
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        // --- 5 bordes nuevos ---
+                        'rgba(46, 204, 113, 1)',
+                        'rgba(231, 76, 60, 1)',
+                        'rgba(52, 73, 94, 1)',
+                        'rgba(232, 67, 147, 1)',
+                        'rgba(149, 165, 166, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                var nombreSerie = context.label || '';
+                                var valor = context.parsed || 0;
+                                // Formatea el número con separador de miles (ej. 15.000)
+                                var valorFormateado = valor.toLocaleString('es-AR');
+                                return ' $' + valorFormateado;
                             }
-                        }
-                    ]
-                },
-                options: {
-                    scales: {
-                        y: {
-                            beginAtZero: true
                         }
                     }
                 }
-            });*/
+            }
+        });
+
+        var ctx = document.getElementById('compras_cuentas').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: @json($compras_cuentas['labels']),
+                datasets: [{
+                    label: 'Compras x cuenta',
+                    data: @json($compras_cuentas['data']),
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        // --- 5 colores nuevos ---
+                        'rgba(46, 204, 113, 0.7)',  // Verde esmeralda
+                        'rgba(231, 76, 60, 0.7)',   // Rojo intenso
+                        'rgba(52, 73, 94, 0.7)',    // Azul pizarra oscuro
+                        'rgba(232, 67, 147, 0.7)',  // Magenta / Fucsia
+                        'rgba(149, 165, 166, 0.7)'  // Gris neutro
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        // --- 5 bordes nuevos ---
+                        'rgba(46, 204, 113, 1)',
+                        'rgba(231, 76, 60, 1)',
+                        'rgba(52, 73, 94, 1)',
+                        'rgba(232, 67, 147, 1)',
+                        'rgba(149, 165, 166, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                var nombreSerie = context.label || '';
+                                var valor = context.parsed || 0;
+                                // Formatea el número con separador de miles (ej. 15.000)
+                                var valorFormateado = valor.toLocaleString('es-AR');
+                                return ' $' + valorFormateado;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Evolución de las compras
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var canvas = document.getElementById('evolucion_compras');
+        if (!canvas) return;
+
+        var ctxLinea = canvas.getContext('2d');
+        var chartEvolucion = new Chart(ctxLinea, {
+            type: 'line',
+            data: {
+                labels: @json($evolucion_compras['labels'] ?? []),
+                datasets: @json($evolucion_compras['datasets'] ?? [])
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                var cuenta = context.dataset.label || '';
+                                var valor = context.parsed.y || 0;
+                                return ' ' + cuenta + ': $' + valor.toLocaleString('es-AR', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString('es-AR');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+
+
 
             var ctx = document.getElementById('ventas').getContext('2d');
             var myChart = new Chart(ctx, {

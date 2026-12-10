@@ -70,7 +70,7 @@ class TaskList extends Component
     {
         // if (blank($this->newTaskTitle)) return;
         // $this->project->tasks()->create([
-        // dd($this->pbi_id);
+        //dd($this->pbi_id);
         $task = new Task();
         $task->create([
             'title' => $this->newTaskTitle,
@@ -82,24 +82,25 @@ class TaskList extends Component
         ]);
 
         $this->newTaskTitle = '';
+        // dd($this->project_id);
     }
 
     public function updateStatus(Task $task, string $status)
     {
         $task->update(['status' => $status]);
-        return redirect()->route('projects.tasks', ['project_id' => $this->project_id, 'pbi_id' =>$this->pbi_id]);
+        return redirect()->route('proyectos.tasks', ['project_id' => $this->project_id, 'pbi_id' =>$this->pbi_id]);
     }
 
     public function updatePriority(Task $task, string $priority)
     {
         $task->update(['priority' => $priority]);
-        return redirect()->route('projects.tasks', ['project_id' => $this->project_id, 'pbi_id' =>$this->pbi_id]);
+        return redirect()->route('proyectos.tasks', ['project_id' => $this->project_id, 'pbi_id' =>$this->pbi_id]);
     }
 
     public function deleteTask(Task $task)
     {
         $task->delete();
-        return redirect()->route('projects.tasks', ['project_id' => $this->project_id, 'pbi_id' =>$this->pbi_id]);
+        return redirect()->route('proyectos.tasks', ['project_id' => $this->project_id, 'pbi_id' =>$this->pbi_id]);
     }
 
     public function reorderTasks(array $order)

@@ -267,10 +267,12 @@
 										</div>
 										<div class="w-24 mr-1 grid text-left">
 											<label style="font-size: 80%;">Año</label>
-											<select class="w-2/3 px-2 rounded-md h-8 leading-none fondogris" wire:model="ganio">
+											<x-select-anio wire:model="ganio" wire:change="" clase="w-2/3 px-2 rounded-md h-8 leading-none fondogris"/>
+
+											{{-- <select class="w-2/3 px-2 rounded-md h-8 leading-none fondogris" wire:model="ganio">
 												<option value=""></option>
 												<option value="2026">2026</option>
-                                                <option value="2025">2025</option>
+												<option value="2025">2025</option>
 												<option value="2024">2024</option>
 												<option value="2023">2023</option>
 												<option value="2022">2022</option>
@@ -284,7 +286,7 @@
 												<option value="2014">2014</option>
 												<option value="2013">2013</option>
 												<option value="2012">2012</option>
-											</select>
+											</select> --}}
 											@error('ganio') <span class="text-red-500">{{ $message }}</span>@enderror
 										</div>
 										<div class="w-24 mr-1 grid text-left">
@@ -414,7 +416,7 @@
 												</select></div>
 											<div class="px-2 grid text-left">
 												<label style="font-size: 80%;" wire:click="ActualizarProveedores()">Proveedor</label>
-												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfproveedor" wire:change="gfiltro()">
+												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfproveedor" wire:change="cambiarProveedor">
 													<option value=""></option>
 													@foreach ($proveedores as $proveedor)
 														<option value="{{ $proveedor->id }}">
@@ -444,7 +446,8 @@
 											</div>
 											<div class="px-2 grid text-left">
 												<label style="font-size: 80%;">Detalle</label>
-												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfdetalle" wire:change="gfiltro()">
+												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfdetalle" wire:change="cambiarDetalle()">
+													<option value="">Sin filtro</option>
 													<option value="">Todos</option>
 														{!! $combodetalle !!}
 												</select>
@@ -470,10 +473,9 @@
 											</div>
 											<div class="px-2 grid text-left">
 												<label style="font-size: 80%;">Año</label>
-												<select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfanio" wire:change="gfiltro()">
-												{{-- <select class="px-2 rounded-md h-7 py-0 leading-none" wire:model="gfanio" wire:change="gsetanio(gfanio)"> --}}
+												{{-- <select class="px-2 rounded-md h-7 py-0 leading-none fondogris" wire:model="gfanio" wire:change="gfiltro()">
 													<option value="2026">2026</option>
-                                                    <option value="2025">2025</option>
+                                       <option value="2025">2025</option>
 													<option value="2024">2024</option>
 													<option value="2023">2023</option>
 													<option value="2022">2022</option>
@@ -486,7 +488,8 @@
 													<option value="2015">2015</option>
 													<option value="2014">2014</option>
 													<option value="2013">2013</option>
-												</select>
+												</select> --}}
+												<x-select-anio wire:model="gfanio" wire:change="gfiltro()" :desde="2013" clase="px-2 rounded-md h-7 py-0 leading-none fondogris"/>
 											</div>
 											<div class="px-2 grid text-left">
 												<label style="font-size: 80%;">Asc. C/Saldo</label>
@@ -676,6 +679,7 @@
 											<div class="col-12 flex bg-yellow-100 rounded-md">
 												<div class="col-4 block mb-4 justify-center">
 												Agrupado por: <select class="col-12 rounded-md h-8 ml-1 leading-none fondogris" wire:model="ccAgrupadoComp">
+													<option value="">--- Seleccione una opción ---</option>
 													<option value="0">Detalle</option>
 													<option value="1">Comprobante</option>
 												</select>
